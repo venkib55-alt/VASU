@@ -1,0 +1,6 @@
+{
+  "name": "OnlyDevotional9 — Sanātana Dharma Bhajans & Lyrics",
+  "description": "A public devotional sanctuary for timeless bhajans, soul-touching song lyrics, stotras, and aartis of Sanātana Dharma by @OnlyDevotional9.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

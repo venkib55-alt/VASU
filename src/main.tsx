@@ -1,0 +1,30 @@
+import { createRoot } from 'react-dom/client';
+import App from './App.tsx';
+import { ErrorBoundary } from './components/ErrorBoundary.tsx';
+import { initOfflineServiceWorker } from './pwa/offlineLibrary.ts';
+import './index.css';
+
+initOfflineServiceWorker();
+
+// Tier 1 Google Maps Platform quota & auth failure listener
+(window as unknown as { gm_authFailure?: () => void }).gm_authFailure = () => {
+  window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+};
+const origConsoleError = console.error;
+console.error = (...args: unknown[]) => {
+  origConsoleError.apply(console, args);
+  const msg = args.map((a) => String(a)).join(' ');
+  if (
+    msg.includes('OverQuotaMapError') ||
+    msg.includes('QuotaExceededError') ||
+    msg.includes('RESOURCE_EXHAUSTED')
+  ) {
+    window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+  }
+};
+
+createRoot(document.getElementById('root')!).render(
+  <ErrorBoundary>
+    <App />
+  </ErrorBoundary>
+);

@@ -1,0 +1,1005 @@
+{
+  "entities": {
+    "Bhajan": {
+      "title": "Bhajan",
+      "description": "A public devotional bhajan, stotra, aarti, mantra, or soul-touching song lyric published to the OnlyDevotional9 archive.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Primary title of the bhajan or devotional song.",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Short subtitle or devotional note.",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "deity": {
+          "type": "string",
+          "description": "Primary deity or spiritual focus.",
+          "enum": [
+            "Shiva",
+            "Krishna",
+            "Rama",
+            "Devi",
+            "Hanuman",
+            "Ganesha",
+            "Vishnu",
+            "Lakshmi",
+            "Saraswati",
+            "Murugan",
+            "Ayyappa",
+            "Surya",
+            "Narasimha",
+            "Venkateswara",
+            "Dattatreya",
+            "Kali",
+            "Gayatri",
+            "Annapurna",
+            "Navagraha",
+            "Brahma",
+            "Parvati",
+            "Radha",
+            "Sita",
+            "Shani",
+            "Dhanvantari",
+            "Hayagriva",
+            "Varaha",
+            "Vamana",
+            "Parashurama",
+            "Jagannath",
+            "Vitthala",
+            "Bhairava",
+            "Lalita",
+            "Meenakshi",
+            "Ganga",
+            "Universal"
+          ]
+        },
+        "category": {
+          "type": "string",
+          "description": "Form of the devotional composition.",
+          "enum": ["Bhajan", "Soul Lyrics", "Aarti", "Stotra", "Mantra"]
+        },
+        "language": {
+          "type": "string",
+          "description": "Primary language or script of the hymn.",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "mood": {
+          "type": "string",
+          "description": "Devotional mood, Navarasa, Pancha Bhava, Ashtanayika Bhava, or Vyabhichari Bhava.",
+          "enum": [
+            "Soul-Touching",
+            "Morning Prarthana",
+            "Evening Aarti",
+            "Deep Meditation",
+            "Devotional Joy",
+            "Brahma Muhurta",
+            "Sharanagati (Surrender)",
+            "Viraha Bhakti (Longing)",
+            "Vatsalya (Childlike)",
+            "Veera & Shakti",
+            "Festive Sankirtan",
+            "Shanti & Healing",
+            "Ekanta Seva (Lullaby)",
+            "Guru Vandana",
+            "Shringara",
+            "Hasya",
+            "Karuna",
+            "Raudra",
+            "Veera",
+            "Bhayanaka",
+            "Bibhatsa",
+            "Adbhuta",
+            "Shanta",
+            "Shanta Bhava",
+            "Dasya Bhava",
+            "Sakhya Bhava",
+            "Vatsalya Bhava",
+            "Madhurya Bhava",
+            "Vasakasajja",
+            "Virahotkanthita",
+            "Svadhinabhartruka",
+            "Kalahantarita",
+            "Khandita",
+            "Vipralabdha",
+            "Proshitabhartruka",
+            "Abhisarika",
+            "Nirveda",
+            "Glani",
+            "Shanka",
+            "Asuya",
+            "Mada",
+            "Shrama",
+            "Alasya",
+            "Dainya",
+            "Chinta",
+            "Moha",
+            "Smriti",
+            "Dhriti",
+            "Vreeda",
+            "Chapalata",
+            "Harsha",
+            "Avega",
+            "Jadata",
+            "Garva",
+            "Vishada",
+            "Autsukya",
+            "Nidra",
+            "Apasmara",
+            "Supta",
+            "Vibodha",
+            "Amarsha",
+            "Avahittha",
+            "Ugrata",
+            "Mati",
+            "Vyadhi",
+            "Unmada",
+            "Marana",
+            "Trasa",
+            "Vitarka"
+          ]
+        },
+        "poet": {
+          "type": "string",
+          "description": "Saint, composer, tradition, or lyricist attribution.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "openingVerse": {
+          "type": "string",
+          "description": "Memorable opening couplet displayed in archive previews.",
+          "minLength": 2,
+          "maxLength": 400
+        },
+        "lyricsOriginal": {
+          "type": "string",
+          "description": "Lyrics in original script such as Devanagari.",
+          "minLength": 0,
+          "maxLength": 12000
+        },
+        "lyricsTransliteration": {
+          "type": "string",
+          "description": "English phonetic transliteration or English devotional lyrics.",
+          "minLength": 10,
+          "maxLength": 12000
+        },
+        "meaning": {
+          "type": "string",
+          "description": "Heartfelt English meaning and contemplative summary.",
+          "minLength": 0,
+          "maxLength": 4000
+        },
+        "readTimeMinutes": {
+          "type": "number",
+          "description": "Estimated chanting or reading duration in minutes."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the bhajan is highlighted as a featured lead hymn by the admin."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Indicates public visibility for the devotional website."
+        },
+        "authorUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the publisher.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Public display attribution for the contributor.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of initial publication."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update."
+        }
+      },
+      "required": [
+        "title",
+        "subtitle",
+        "deity",
+        "category",
+        "language",
+        "mood",
+        "poet",
+        "openingVerse",
+        "lyricsOriginal",
+        "lyricsTransliteration",
+        "meaning",
+        "readTimeMinutes",
+        "featured",
+        "isPublic",
+        "authorUid",
+        "authorName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Reflection": {
+      "title": "Reflection",
+      "description": "A public prayer note or heartfelt reflection left by a devotee on a bhajan.",
+      "type": "object",
+      "properties": {
+        "bhajanSlug": {
+          "type": "string",
+          "description": "Identifier slug of the bhajan this reflection belongs to.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the devotee.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Display name shown alongside the reflection.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "message": {
+          "type": "string",
+          "description": "Short heartfelt prayer or reflection text.",
+          "minLength": 2,
+          "maxLength": 600
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Public visibility flag for reflection listings."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the reflection was posted."
+        }
+      },
+      "required": ["bhajanSlug", "authorUid", "authorName", "message", "isPublic", "createdAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "A private saved bhajan bookmark belonging to an authenticated devotee.",
+      "type": "object",
+      "properties": {
+        "bhajanSlug": {
+          "type": "string",
+          "description": "Slug or document ID of the saved bhajan.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the saved bhajan.",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "deity": {
+          "type": "string",
+          "description": "Deity category of the saved bhajan.",
+          "enum": [
+            "Shiva",
+            "Krishna",
+            "Rama",
+            "Devi",
+            "Hanuman",
+            "Ganesha",
+            "Vishnu",
+            "Lakshmi",
+            "Saraswati",
+            "Murugan",
+            "Ayyappa",
+            "Surya",
+            "Narasimha",
+            "Venkateswara",
+            "Dattatreya",
+            "Kali",
+            "Gayatri",
+            "Annapurna",
+            "Navagraha",
+            "Brahma",
+            "Parvati",
+            "Radha",
+            "Sita",
+            "Shani",
+            "Dhanvantari",
+            "Hayagriva",
+            "Varaha",
+            "Vamana",
+            "Parashurama",
+            "Jagannath",
+            "Vitthala",
+            "Bhairava",
+            "Lalita",
+            "Meenakshi",
+            "Ganga",
+            "Universal"
+          ]
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the bookmark owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "savedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the bookmark was saved."
+        }
+      },
+      "required": ["bhajanSlug", "title", "deity", "ownerUid", "savedAt"]
+    },
+    "Follower": {
+      "title": "Follower",
+      "description": "A strictly private follower subscription record belonging to a verified devotee (never publicly readable or listable).",
+      "type": "object",
+      "properties": {
+        "followerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the follower.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "notificationsEnabled": {
+          "type": "boolean",
+          "description": "Whether new-bhajan bell notifications are enabled by the follower."
+        },
+        "followedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the user followed."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest notification preference change."
+        }
+      },
+      "required": ["followerUid", "notificationsEnabled", "followedAt", "updatedAt"]
+    },
+    "SiteLike": {
+      "title": "SiteLike",
+      "description": "A strictly private like record for the home page belonging to a verified devotee (never publicly readable or listable).",
+      "type": "object",
+      "properties": {
+        "userUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user who liked the website.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "likedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the user liked the website."
+        }
+      },
+      "required": ["userUid", "likedAt"]
+    },
+    "SiteRating": {
+      "title": "SiteRating",
+      "description": "A strictly private website star rating (1-5) and optional feedback submitted by a verified visitor.",
+      "type": "object",
+      "properties": {
+        "authorUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the visitor submitting the rating.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "stars": {
+          "type": "number",
+          "description": "Star rating from 1 to 5."
+        },
+        "comment": {
+          "type": "string",
+          "description": "Optional short feedback note.",
+          "minLength": 0,
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of initial rating."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of most recent rating submission."
+        }
+      },
+      "required": ["authorUid", "stars", "comment", "createdAt", "updatedAt"]
+    },
+    "HomeComment": {
+      "title": "HomeComment",
+      "description": "A public community comment posted from the Home page engagement corner.",
+      "type": "object",
+      "properties": {
+        "authorUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the commenter.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Public display name for the comment.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "message": {
+          "type": "string",
+          "description": "Heartfelt community comment or blessing.",
+          "minLength": 2,
+          "maxLength": 600
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Public visibility flag for home comments."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the comment was posted."
+        }
+      },
+      "required": ["authorUid", "authorName", "message", "isPublic", "createdAt"]
+    },
+    "PublicStats": {
+      "title": "PublicStats",
+      "description": "Non-PII aggregate counters for public website followers, likes, and website ratings.",
+      "type": "object",
+      "properties": {
+        "followerCount": {
+          "type": "number",
+          "description": "Aggregate count of followers without exposing any follower identities."
+        },
+        "likeCount": {
+          "type": "number",
+          "description": "Aggregate count of home page likes."
+        },
+        "ratingSum": {
+          "type": "number",
+          "description": "Sum of all submitted star ratings for computing the public average."
+        },
+        "ratingCount": {
+          "type": "number",
+          "description": "Total number of users who have rated the website."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Public readability marker."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest aggregate counter update."
+        }
+      },
+      "required": ["followerCount", "likeCount", "ratingSum", "ratingCount", "isPublic", "updatedAt"]
+    },
+    "SiteBranding": {
+      "title": "SiteBranding",
+      "description": "Public website branding and logo customization managed exclusively by the verified owner/admin.",
+      "type": "object",
+      "properties": {
+        "logoUrl": {
+          "type": "string",
+          "description": "URL or compact resized data URI for the site emblem.",
+          "minLength": 1,
+          "maxLength": 140000
+        },
+        "brandHandle": {
+          "type": "string",
+          "description": "Public handle shown beneath the emblem.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "tagline": {
+          "type": "string",
+          "description": "Short subtitle shown beneath the emblem.",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "logoShape": {
+          "type": "string",
+          "enum": ["clean", "circle", "rounded"]
+        },
+        "logoSize": {
+          "type": "string",
+          "enum": ["sm", "md", "lg"]
+        },
+        "defaultSound": {
+          "type": "string",
+          "enum": [
+            "om",
+            "om-namo-venkatesaya",
+            "gayatri-mantra",
+            "swamiye-sharanam-ayyappa",
+            "sri-ram-jaya-ram",
+            "sri-krishna-govind",
+            "om-gam-ganapataye",
+            "om-namo-narayanaya",
+            "om-namo-vasudevaya",
+            "sri-anjaneyam",
+            "om-narasimhaya",
+            "lakshmi-mantram",
+            "tanpura",
+            "shruti-box",
+            "bells",
+            "shankha",
+            "damaru",
+            "bansuri",
+            "venu",
+            "shehnai",
+            "nadaswaram",
+            "harmonium",
+            "sundari",
+            "sitar",
+            "veena",
+            "rudra-veena",
+            "chitraveena",
+            "santoor",
+            "violin",
+            "sarod",
+            "esraj",
+            "surbahar",
+            "swarmandal",
+            "mandolin",
+            "tabla",
+            "mridangam",
+            "pakhawaj",
+            "ghatam",
+            "manjira",
+            "dholak",
+            "khol",
+            "thavil",
+            "kanjira",
+            "morsing",
+            "flute",
+            "off"
+          ]
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "logoUrl",
+        "brandHandle",
+        "tagline",
+        "logoShape",
+        "logoSize",
+        "defaultSound",
+        "isPublic",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "BhajanPlaylist": {
+      "title": "BhajanPlaylist",
+      "description": "A private themed devotional playlist grouping a user's saved bhajans (such as Morning Chants, Evening Aarti, or Meditation Music).",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Display title of the playlist collection.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional short devotional note or mood description for the playlist.",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "theme": {
+          "type": "string",
+          "description": "Themed collection archetype.",
+          "enum": [
+            "morning-chants",
+            "evening-aarti",
+            "meditation-music",
+            "festival-special",
+            "deity-devotion",
+            "custom"
+          ]
+        },
+        "preferredSound": {
+          "type": "string",
+          "description": "Optional paired devotional instrument preset for this playlist.",
+          "enum": [
+            "off",
+            "om",
+            "om-namo-venkatesaya",
+            "gayatri-mantra",
+            "swamiye-sharanam-ayyappa",
+            "sri-ram-jaya-ram",
+            "sri-krishna-govind",
+            "om-gam-ganapataye",
+            "om-namo-narayanaya",
+            "om-namo-vasudevaya",
+            "sri-anjaneyam",
+            "om-narasimhaya",
+            "lakshmi-mantram",
+            "tanpura",
+            "shruti-box",
+            "bells",
+            "shankha",
+            "damaru",
+            "bansuri",
+            "venu",
+            "shehnai",
+            "nadaswaram",
+            "harmonium",
+            "sundari",
+            "sitar",
+            "veena",
+            "rudra-veena",
+            "chitraveena",
+            "santoor",
+            "violin",
+            "sarod",
+            "esraj",
+            "surbahar",
+            "swarmandal",
+            "mandolin",
+            "tabla",
+            "mridangam",
+            "pakhawaj",
+            "ghatam",
+            "manjira",
+            "dholak",
+            "khol",
+            "thavil",
+            "kanjira",
+            "morsing"
+          ]
+        },
+        "bhajanIds": {
+          "type": "array",
+          "description": "Ordered list of bhajan IDs grouped into this playlist (maximum 100 items)."
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the playlist owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the playlist was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest playlist update."
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "theme",
+        "preferredSound",
+        "bhajanIds",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SitePublishState": {
+      "title": "SitePublishState",
+      "description": "Owner-controlled live publication status (Public vs Private maintenance), announcement banner, release version, and visitor refresh broadcast counter.",
+      "type": "object",
+      "properties": {
+        "visibility": {
+          "type": "string",
+          "description": "Controls whether the webpage is open to the public or in owner-only maintenance mode.",
+          "enum": ["public", "private"]
+        },
+        "announcement": {
+          "type": "string",
+          "description": "Optional live update banner shown to visitors at the top of the webpage.",
+          "minLength": 0,
+          "maxLength": 280
+        },
+        "maintenanceNote": {
+          "type": "string",
+          "description": "Message shown to visitors while the webpage is temporarily set to private maintenance mode.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "releaseVersion": {
+          "type": "string",
+          "description": "Human-readable site release label published by the owner.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "refreshNonce": {
+          "type": "number",
+          "description": "Monotonic counter incremented by the owner to signal live visitors to refresh the webpage."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Allows public read of non-PII publication status so visitors receive live updates and maintenance notices."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Firebase Auth UID of the verified owner who pushed the update.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest owner update or refresh."
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest public publication."
+        }
+      },
+      "required": [
+        "visibility",
+        "announcement",
+        "maintenanceNote",
+        "releaseVersion",
+        "refreshNonce",
+        "isPublic",
+        "updatedBy",
+        "updatedAt",
+        "publishedAt"
+      ]
+    },
+    "JapaTrackerSummary": {
+      "title": "JapaTrackerSummary",
+      "description": "Private per-user daily Japa Mala chant streak tracker and aggregate bead/mala counters synced across devices.",
+      "type": "object",
+      "properties": {
+        "todayKey": {
+          "type": "string",
+          "description": "Current local calendar date key in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "todayBeads": {
+          "type": "number",
+          "description": "Total beads chanted today."
+        },
+        "todayMalas": {
+          "type": "number",
+          "description": "Full 108-bead malas completed today."
+        },
+        "lifetimeBeads": {
+          "type": "number",
+          "description": "Cumulative lifetime beads chanted."
+        },
+        "lifetimeMalas": {
+          "type": "number",
+          "description": "Cumulative lifetime 108-bead malas completed."
+        },
+        "currentStreak": {
+          "type": "number",
+          "description": "Current consecutive days with Japa chanting activity."
+        },
+        "bestStreak": {
+          "type": "number",
+          "description": "Longest recorded daily chanting streak in days."
+        },
+        "lastActiveDate": {
+          "type": "string",
+          "description": "Most recent YYYY-MM-DD date with Japa activity (empty string if none).",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "activeDates": {
+          "type": "array",
+          "description": "Bounded list of recent YYYY-MM-DD dates with chanting activity (maximum 366 items)."
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the tracker owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest streak update."
+        }
+      },
+      "required": [
+        "todayKey",
+        "todayBeads",
+        "todayMalas",
+        "lifetimeBeads",
+        "lifetimeMalas",
+        "currentStreak",
+        "bestStreak",
+        "lastActiveDate",
+        "activeDates",
+        "ownerUid",
+        "updatedAt"
+      ]
+    },
+    "JapaHistoryEntry": {
+      "title": "JapaHistoryEntry",
+      "description": "Private per-user completed Japa Mala session record stored in the completion history log.",
+      "type": "object",
+      "properties": {
+        "mantraLabel": {
+          "type": "string",
+          "description": "Name or mantra text of the completed Japa round.",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "deity": {
+          "type": "string",
+          "description": "Optional deity or sacred focus label.",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "beads": {
+          "type": "number",
+          "description": "Number of beads/repetitions completed in this round."
+        },
+        "malas": {
+          "type": "number",
+          "description": "Number of full 108-bead malas represented by this session."
+        },
+        "source": {
+          "type": "string",
+          "description": "Origin module where the round was completed.",
+          "enum": ["sound-bar", "ai-studio", "japa-mala"]
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Local calendar date key (YYYY-MM-DD) when completed.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "completedAtLabel": {
+          "type": "string",
+          "description": "Human-readable time label (e.g. 06:45 AM).",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the session owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when this completion record was logged."
+        }
+      },
+      "required": [
+        "mantraLabel",
+        "deity",
+        "beads",
+        "malas",
+        "source",
+        "dateKey",
+        "completedAtLabel",
+        "ownerUid",
+        "createdAt"
+      ]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Trusted administrator lookup document.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["role"]
+    }
+  },
+  "firestore": {
+    "/bhajans/{bhajanId}": {
+      "schema": { "$ref": "#/entities/Bhajan" },
+      "description": "Public devotional bhajans, stotras, aartis, and soul-touching song lyrics."
+    },
+    "/reflections/{reflectionId}": {
+      "schema": { "$ref": "#/entities/Reflection" },
+      "description": "Public heartfelt reflections and prayers shared by devotees on specific bhajans."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "Private per-user saved bhajan bookmarks synced across devices."
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/BhajanPlaylist" },
+      "description": "Private per-user themed devotional playlists grouping saved bhajans."
+    },
+    "/users/{userId}/japaTracker/{trackerId}": {
+      "schema": { "$ref": "#/entities/JapaTrackerSummary" },
+      "description": "Private per-user daily Japa Mala chant streak tracker summary synced across devices."
+    },
+    "/users/{userId}/japaHistory/{entryId}": {
+      "schema": { "$ref": "#/entities/JapaHistoryEntry" },
+      "description": "Private per-user Japa Mala completion history log entries."
+    },
+    "/followers/{followerUid}": {
+      "schema": { "$ref": "#/entities/Follower" },
+      "description": "Strictly private per-user follower subscription records with zero public PII exposure."
+    },
+    "/likes/{likeUid}": {
+      "schema": { "$ref": "#/entities/SiteLike" },
+      "description": "Strictly private per-user home page like records."
+    },
+    "/ratings/{ratingUid}": {
+      "schema": { "$ref": "#/entities/SiteRating" },
+      "description": "Strictly private per-user website star ratings and optional feedback."
+    },
+    "/homeComments/{commentId}": {
+      "schema": { "$ref": "#/entities/HomeComment" },
+      "description": "Public community comments shared from the Home page engagement strip."
+    },
+    "/publicStats/{statId}": {
+      "schema": { "$ref": "#/entities/PublicStats" },
+      "description": "Non-PII public aggregate engagement counters (followers, likes, ratings)."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteBranding" },
+      "description": "Owner-managed site branding, logo customization, and default sacred sound configuration."
+    },
+    "/sitePublish/{docId}": {
+      "schema": { "$ref": "#/entities/SitePublishState" },
+      "description": "Owner-controlled live webpage visibility (Public/Private), update banner, release version, and refresh broadcast state."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Server-managed administrator role documents."
+    }
+  }
+}

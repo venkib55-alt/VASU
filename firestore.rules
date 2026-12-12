@@ -1,0 +1,806 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core security primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'venkib55@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidDeity(deity) {
+      return deity is string && (
+        deity in [
+          'Shiva', 'Krishna', 'Rama', 'Devi', 'Hanuman', 'Ganesha',
+          'Vishnu', 'Lakshmi', 'Saraswati', 'Murugan', 'Ayyappa',
+          'Surya', 'Narasimha', 'Venkateswara', 'Dattatreya', 'Kali',
+          'Gayatri', 'Annapurna', 'Navagraha', 'Universal'
+        ] ||
+        deity in [
+          'Brahma', 'Parvati', 'Radha', 'Sita', 'Shani', 'Dhanvantari',
+          'Hayagriva', 'Varaha', 'Vamana', 'Parashurama', 'Jagannath',
+          'Vitthala', 'Bhairava', 'Lalita', 'Meenakshi', 'Ganga'
+        ]
+      );
+    }
+
+    function isValidBhajanMood(mood) {
+      return mood is string && (
+        mood in [
+          'Soul-Touching', 'Morning Prarthana', 'Evening Aarti', 'Deep Meditation',
+          'Devotional Joy', 'Brahma Muhurta', 'Sharanagati (Surrender)',
+          'Viraha Bhakti (Longing)', 'Vatsalya (Childlike)', 'Veera & Shakti',
+          'Festive Sankirtan', 'Shanti & Healing', 'Ekanta Seva (Lullaby)',
+          'Guru Vandana'
+        ] ||
+        mood in [
+          'Shringara', 'Hasya', 'Karuna', 'Raudra', 'Veera',
+          'Bhayanaka', 'Bibhatsa', 'Adbhuta', 'Shanta'
+        ] ||
+        mood in [
+          'Shanta Bhava', 'Dasya Bhava', 'Sakhya Bhava', 'Vatsalya Bhava', 'Madhurya Bhava'
+        ] ||
+        mood in [
+          'Vasakasajja', 'Virahotkanthita', 'Svadhinabhartruka', 'Kalahantarita',
+          'Khandita', 'Vipralabdha', 'Proshitabhartruka', 'Abhisarika'
+        ] ||
+        mood in [
+          'Nirveda', 'Glani', 'Shanka', 'Asuya', 'Mada', 'Shrama', 'Alasya',
+          'Dainya', 'Chinta', 'Moha', 'Smriti', 'Dhriti', 'Vreeda', 'Chapalata',
+          'Harsha', 'Avega', 'Jadata', 'Garva', 'Vishada', 'Autsukya', 'Nidra',
+          'Apasmara', 'Supta', 'Vibodha', 'Amarsha', 'Avahittha', 'Ugrata',
+          'Mati', 'Vyadhi', 'Unmada', 'Marana', 'Trasa', 'Vitarka'
+        ]
+      );
+    }
+
+    function isValidSoundPreset(sound) {
+      return sound is string && (
+        sound in [
+          'off', 'om', 'om-namo-venkatesaya', 'gayatri-mantra',
+          'swamiye-sharanam-ayyappa', 'sri-ram-jaya-ram', 'sri-krishna-govind',
+          'om-gam-ganapataye', 'om-namo-narayanaya', 'om-namo-vasudevaya',
+          'sri-anjaneyam', 'om-narasimhaya', 'lakshmi-mantram'
+        ] ||
+        sound in [
+          'tanpura', 'shruti-box', 'bells', 'shankha', 'damaru',
+          'bansuri', 'venu', 'shehnai', 'nadaswaram', 'harmonium', 'sundari',
+          'sitar', 'veena', 'rudra-veena', 'chitraveena', 'santoor', 'violin',
+          'sarod', 'esraj', 'surbahar', 'swarmandal', 'mandolin', 'tabla',
+          'mridangam', 'pakhawaj', 'ghatam', 'manjira', 'dholak', 'khol',
+          'thavil', 'kanjira', 'morsing'
+        ]
+      );
+    }
+
+    // Validation Blueprint: Bhajan
+    function isValidBhajan(data) {
+      return data.keys().hasAll([
+          'title', 'subtitle', 'deity', 'category', 'language', 'mood',
+          'poet', 'openingVerse', 'lyricsOriginal', 'lyricsTransliteration',
+          'meaning', 'readTimeMinutes', 'featured', 'isPublic',
+          'authorUid', 'authorName', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'subtitle', 'deity', 'category', 'language', 'mood',
+          'poet', 'openingVerse', 'lyricsOriginal', 'lyricsTransliteration',
+          'meaning', 'readTimeMinutes', 'featured', 'isPublic',
+          'authorUid', 'authorName', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 140
+        && data.subtitle is string && data.subtitle.size() >= 0 && data.subtitle.size() <= 200
+        && isValidDeity(data.deity)
+        && data.category is string && data.category in ['Bhajan', 'Soul Lyrics', 'Aarti', 'Stotra', 'Mantra']
+        && data.language is string && data.language.size() >= 2 && data.language.size() <= 40
+        && isValidBhajanMood(data.mood)
+        && data.poet is string && data.poet.size() >= 1 && data.poet.size() <= 100
+        && data.openingVerse is string && data.openingVerse.size() >= 2 && data.openingVerse.size() <= 400
+        && data.lyricsOriginal is string && data.lyricsOriginal.size() >= 0 && data.lyricsOriginal.size() <= 12000
+        && data.lyricsTransliteration is string && data.lyricsTransliteration.size() >= 10 && data.lyricsTransliteration.size() <= 12000
+        && data.meaning is string && data.meaning.size() >= 0 && data.meaning.size() <= 4000
+        && data.readTimeMinutes is number && data.readTimeMinutes >= 1 && data.readTimeMinutes <= 60
+        && data.featured is bool
+        && data.isPublic is bool
+        && isValidId(data.authorUid)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: Reflection
+    function isValidReflection(data) {
+      return data.keys().hasAll([
+          'bhajanSlug', 'authorUid', 'authorName', 'message', 'isPublic', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'bhajanSlug', 'authorUid', 'authorName', 'message', 'isPublic', 'createdAt'
+        ])
+        && isValidId(data.bhajanSlug)
+        && isValidId(data.authorUid)
+        && data.authorUid == request.auth.uid
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+        && data.message is string && data.message.size() >= 2 && data.message.size() <= 600
+        && data.isPublic is bool && data.isPublic == true
+        && data.createdAt is timestamp;
+    }
+
+    // Validation Blueprint: Bookmark
+    function isValidBookmark(data) {
+      return data.keys().hasAll([
+          'bhajanSlug', 'title', 'deity', 'ownerUid', 'savedAt'
+        ])
+        && data.keys().hasOnly([
+          'bhajanSlug', 'title', 'deity', 'ownerUid', 'savedAt'
+        ])
+        && isValidId(data.bhajanSlug)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && isValidDeity(data.deity)
+        && isValidId(data.ownerUid)
+        && data.ownerUid == request.auth.uid
+        && data.savedAt is timestamp;
+    }
+
+    // Validation Blueprint: BhajanPlaylist (Strictly private per-user themed collection)
+    function isValidPlaylist(data) {
+      return data.keys().hasAll([
+          'name', 'description', 'theme', 'preferredSound',
+          'bhajanIds', 'ownerUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'description', 'theme', 'preferredSound',
+          'bhajanIds', 'ownerUid', 'createdAt', 'updatedAt'
+        ])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && data.description is string && data.description.size() >= 0 && data.description.size() <= 240
+        && data.theme is string && data.theme in [
+          'morning-chants', 'evening-aarti', 'meditation-music',
+          'festival-special', 'deity-devotion', 'custom'
+        ]
+        && isValidSoundPreset(data.preferredSound)
+        && data.bhajanIds is list
+        && data.bhajanIds.size() <= 100
+        && (data.bhajanIds.size() == 0 || (
+          data.bhajanIds[0] is string
+          && data.bhajanIds[0].size() >= 1
+          && data.bhajanIds[0].size() <= 128
+        ))
+        && isValidId(data.ownerUid)
+        && data.ownerUid == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: JapaTrackerSummary (Private per-user daily chant streak & bead counts)
+    function isValidJapaTrackerSummary(data) {
+      return data.keys().hasAll([
+          'todayKey', 'todayBeads', 'todayMalas', 'lifetimeBeads', 'lifetimeMalas',
+          'currentStreak', 'bestStreak', 'lastActiveDate', 'activeDates', 'ownerUid', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'todayKey', 'todayBeads', 'todayMalas', 'lifetimeBeads', 'lifetimeMalas',
+          'currentStreak', 'bestStreak', 'lastActiveDate', 'activeDates', 'ownerUid', 'updatedAt'
+        ])
+        && data.todayKey is string
+        && data.todayKey.size() == 10
+        && data.todayKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.todayBeads is int && data.todayBeads >= 0 && data.todayBeads <= 1000000
+        && data.todayMalas is int && data.todayMalas >= 0 && data.todayMalas <= 10000
+        && data.lifetimeBeads is int && data.lifetimeBeads >= 0 && data.lifetimeBeads <= 1000000000
+        && data.lifetimeMalas is int && data.lifetimeMalas >= 0 && data.lifetimeMalas <= 10000000
+        && data.currentStreak is int && data.currentStreak >= 0 && data.currentStreak <= 36500
+        && data.bestStreak is int && data.bestStreak >= 0 && data.bestStreak <= 36500
+        && data.lastActiveDate is string
+        && (data.lastActiveDate.size() == 0 || (
+          data.lastActiveDate.size() == 10
+          && data.lastActiveDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        ))
+        && data.activeDates is list
+        && data.activeDates.size() <= 366
+        && (data.activeDates.size() == 0 || (
+          data.activeDates[0] is string
+          && data.activeDates[0].size() == 10
+          && data.activeDates[0].matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        ))
+        && isValidId(data.ownerUid)
+        && data.ownerUid == request.auth.uid
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: JapaHistoryEntry (Private per-user completed Japa Mala session record)
+    function isValidJapaHistoryEntry(data) {
+      return data.keys().hasAll([
+          'mantraLabel', 'deity', 'beads', 'malas', 'source',
+          'dateKey', 'completedAtLabel', 'ownerUid', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'mantraLabel', 'deity', 'beads', 'malas', 'source',
+          'dateKey', 'completedAtLabel', 'ownerUid', 'createdAt'
+        ])
+        && data.mantraLabel is string && data.mantraLabel.size() >= 1 && data.mantraLabel.size() <= 140
+        && data.deity is string && data.deity.size() >= 0 && data.deity.size() <= 60
+        && data.beads is int && data.beads >= 1 && data.beads <= 108000
+        && data.malas is int && data.malas >= 0 && data.malas <= 1000
+        && data.source is string && data.source in ['sound-bar', 'ai-studio', 'japa-mala']
+        && data.dateKey is string
+        && data.dateKey.size() == 10
+        && data.dateKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.completedAtLabel is string && data.completedAtLabel.size() >= 1 && data.completedAtLabel.size() <= 40
+        && isValidId(data.ownerUid)
+        && data.ownerUid == request.auth.uid
+        && data.createdAt is timestamp;
+    }
+
+    // Validation Blueprint: Follower (Strictly private, zero public PII)
+    function isValidFollower(data) {
+      return data.keys().hasAll([
+          'followerUid', 'notificationsEnabled', 'followedAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'followerUid', 'notificationsEnabled', 'followedAt', 'updatedAt'
+        ])
+        && isValidId(data.followerUid)
+        && data.followerUid == request.auth.uid
+        && data.notificationsEnabled is bool
+        && data.followedAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: SiteLike (Strictly private, zero public PII)
+    function isValidSiteLike(data) {
+      return data.keys().hasAll(['userUid', 'likedAt'])
+        && data.keys().hasOnly(['userUid', 'likedAt'])
+        && isValidId(data.userUid)
+        && data.userUid == request.auth.uid
+        && data.likedAt is timestamp;
+    }
+
+    // Validation Blueprint: SiteRating (Strictly private per-user rating)
+    function isValidSiteRating(data) {
+      return data.keys().hasAll(['authorUid', 'stars', 'comment', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['authorUid', 'stars', 'comment', 'createdAt', 'updatedAt'])
+        && isValidId(data.authorUid)
+        && data.authorUid == request.auth.uid
+        && data.stars is int && data.stars >= 1 && data.stars <= 5
+        && data.comment is string && data.comment.size() >= 0 && data.comment.size() <= 400
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: HomeComment (Public Home page comments)
+    function isValidHomeComment(data) {
+      return data.keys().hasAll([
+          'authorUid', 'authorName', 'message', 'isPublic', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'authorUid', 'authorName', 'message', 'isPublic', 'createdAt'
+        ])
+        && isValidId(data.authorUid)
+        && data.authorUid == request.auth.uid
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+        && data.message is string && data.message.size() >= 2 && data.message.size() <= 600
+        && data.isPublic is bool && data.isPublic == true
+        && data.createdAt is timestamp;
+    }
+
+    // Validation Blueprint: PublicStats (Non-PII aggregate counters)
+    function isValidPublicStats(data) {
+      return data.keys().hasAll([
+          'followerCount', 'likeCount', 'ratingSum', 'ratingCount', 'isPublic', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'followerCount', 'likeCount', 'ratingSum', 'ratingCount', 'isPublic', 'updatedAt'
+        ])
+        && data.followerCount is int && data.followerCount >= 0 && data.followerCount <= 100000000
+        && data.likeCount is int && data.likeCount >= 0 && data.likeCount <= 100000000
+        && data.ratingSum is int && data.ratingSum >= 0 && data.ratingSum <= 500000000
+        && data.ratingCount is int && data.ratingCount >= 0 && data.ratingCount <= 100000000
+        && data.ratingSum <= data.ratingCount * 5
+        && data.isPublic is bool && data.isPublic == true
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: SiteBranding (Owner-only customization)
+    function isValidSiteBranding(data) {
+      return data.keys().hasAll([
+          'logoUrl', 'brandHandle', 'tagline', 'logoShape', 'logoSize',
+          'defaultSound', 'isPublic', 'updatedBy', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'logoUrl', 'brandHandle', 'tagline', 'logoShape', 'logoSize',
+          'defaultSound', 'isPublic', 'updatedBy', 'updatedAt'
+        ])
+        && data.logoUrl is string && data.logoUrl.size() >= 1 && data.logoUrl.size() <= 140000
+        && data.brandHandle is string && data.brandHandle.size() >= 1 && data.brandHandle.size() <= 60
+        && data.tagline is string && data.tagline.size() >= 0 && data.tagline.size() <= 200
+        && data.logoShape is string && data.logoShape in ['clean', 'circle', 'rounded']
+        && data.logoSize is string && data.logoSize in ['sm', 'md', 'lg']
+        && (isValidSoundPreset(data.defaultSound) || data.defaultSound == 'flute')
+        && data.isPublic is bool && data.isPublic == true
+        && isValidId(data.updatedBy)
+        && data.updatedBy == request.auth.uid
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: SitePublishState (Owner-only site update, refresh & Public toggle)
+    function isValidSitePublishState(data) {
+      return data.keys().hasAll([
+          'visibility', 'announcement', 'maintenanceNote', 'releaseVersion',
+          'refreshNonce', 'isPublic', 'updatedBy', 'updatedAt', 'publishedAt'
+        ])
+        && data.keys().hasOnly([
+          'visibility', 'announcement', 'maintenanceNote', 'releaseVersion',
+          'refreshNonce', 'isPublic', 'updatedBy', 'updatedAt', 'publishedAt'
+        ])
+        && data.visibility is string && data.visibility in ['public', 'private']
+        && data.announcement is string && data.announcement.size() >= 0 && data.announcement.size() <= 280
+        && data.maintenanceNote is string && data.maintenanceNote.size() >= 0 && data.maintenanceNote.size() <= 300
+        && data.releaseVersion is string && data.releaseVersion.size() >= 1 && data.releaseVersion.size() <= 40
+        && data.refreshNonce is int && data.refreshNonce >= 0 && data.refreshNonce <= 100000000
+        && data.isPublic is bool && data.isPublic == true
+        && isValidId(data.updatedBy)
+        && data.updatedBy == request.auth.uid
+        && data.updatedAt is timestamp
+        && data.publishedAt is timestamp;
+    }
+
+    // Public Devotional Bhajans & Lyrics Collection
+    match /bhajans/{bhajanId} {
+      allow get: if isValidId(bhajanId) && (
+        existing().isPublic == true ||
+        (isVerifiedUser() && existing().authorUid == request.auth.uid) ||
+        isAdmin()
+      );
+
+      allow list: if existing().isPublic == true || (
+        isVerifiedUser() && existing().authorUid == request.auth.uid
+      );
+
+      allow create: if isVerifiedUser()
+        && isValidId(bhajanId)
+        && isValidBhajan(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (incoming().featured == false || isAdmin());
+
+      allow update: if isVerifiedUser()
+        && isValidId(bhajanId)
+        && isValidBhajan(incoming())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'subtitle', 'deity', 'category', 'language', 'mood',
+            'poet', 'openingVerse', 'lyricsOriginal', 'lyricsTransliteration',
+            'meaning', 'readTimeMinutes', 'featured', 'isPublic', 'updatedAt'
+          ])) ||
+          (existing().authorUid == request.auth.uid
+            && incoming().featured == existing().featured
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'subtitle', 'deity', 'category', 'language', 'mood',
+              'poet', 'openingVerse', 'lyricsOriginal', 'lyricsTransliteration',
+              'meaning', 'readTimeMinutes', 'isPublic', 'updatedAt'
+            ]))
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(bhajanId)
+        && (existing().authorUid == request.auth.uid || isAdmin());
+    }
+
+    // Public Devotee Reflections & Prayers
+    match /reflections/{reflectionId} {
+      allow get: if isValidId(reflectionId) && existing().isPublic == true;
+      allow list: if existing().isPublic == true;
+
+      allow create: if isVerifiedUser()
+        && isValidId(reflectionId)
+        && isValidReflection(incoming())
+        && incoming().createdAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isVerifiedUser()
+        && isValidId(reflectionId)
+        && (existing().authorUid == request.auth.uid || isAdmin());
+    }
+
+    // Private User Saved Bookmarks (No PII stored)
+    match /users/{userId}/bookmarks/{bookmarkId} {
+      allow get: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidId(bookmarkId)
+        && request.auth.uid == userId
+        && existing().ownerUid == request.auth.uid;
+
+      allow list: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && existing().ownerUid == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidId(bookmarkId)
+        && request.auth.uid == userId
+        && isValidBookmark(incoming())
+        && incoming().savedAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidId(bookmarkId)
+        && request.auth.uid == userId
+        && existing().ownerUid == request.auth.uid;
+    }
+
+    // Private User Themed Devotional Playlists (No PII stored)
+    match /users/{userId}/playlists/{playlistId} {
+      allow get: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidId(playlistId)
+        && request.auth.uid == userId
+        && existing().ownerUid == request.auth.uid;
+
+      allow list: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && existing().ownerUid == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidId(playlistId)
+        && request.auth.uid == userId
+        && isValidPlaylist(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidId(playlistId)
+        && request.auth.uid == userId
+        && isValidPlaylist(incoming())
+        && existing().ownerUid == request.auth.uid
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'description', 'theme', 'preferredSound', 'bhajanIds', 'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidId(playlistId)
+        && request.auth.uid == userId
+        && existing().ownerUid == request.auth.uid;
+    }
+
+    // Private User Daily Japa Mala Streak Tracker Summary (No PII stored)
+    match /users/{userId}/japaTracker/{trackerId} {
+      allow get: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidId(trackerId)
+        && trackerId == 'summary'
+        && request.auth.uid == userId
+        && (resource == null || existing().ownerUid == request.auth.uid);
+
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidId(trackerId)
+        && trackerId == 'summary'
+        && request.auth.uid == userId
+        && isValidJapaTrackerSummary(incoming())
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidId(trackerId)
+        && trackerId == 'summary'
+        && request.auth.uid == userId
+        && isValidJapaTrackerSummary(incoming())
+        && existing().ownerUid == request.auth.uid
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'todayKey', 'todayBeads', 'todayMalas', 'lifetimeBeads', 'lifetimeMalas',
+          'currentStreak', 'bestStreak', 'lastActiveDate', 'activeDates', 'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidId(trackerId)
+        && trackerId == 'summary'
+        && request.auth.uid == userId
+        && existing().ownerUid == request.auth.uid;
+    }
+
+    // Private User Japa Mala Completion History Log (No PII stored)
+    match /users/{userId}/japaHistory/{entryId} {
+      allow get: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidId(entryId)
+        && request.auth.uid == userId
+        && existing().ownerUid == request.auth.uid;
+
+      allow list: if isVerifiedUser()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && existing().ownerUid == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidId(entryId)
+        && request.auth.uid == userId
+        && isValidJapaHistoryEntry(incoming())
+        && incoming().createdAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidId(entryId)
+        && request.auth.uid == userId
+        && existing().ownerUid == request.auth.uid;
+    }
+
+    // Strictly Private Website Followers (Owner & Admin get only, Admin-only list, zero public PII)
+    match /followers/{followerUid} {
+      allow get: if isVerifiedUser()
+        && isValidId(followerUid)
+        && (followerUid == request.auth.uid || isAdmin());
+
+      allow list: if isAdmin();
+
+      allow create: if isVerifiedUser()
+        && isValidId(followerUid)
+        && followerUid == request.auth.uid
+        && isValidFollower(incoming())
+        && incoming().followedAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(followerUid)
+        && followerUid == request.auth.uid
+        && isValidFollower(incoming())
+        && incoming().followerUid == existing().followerUid
+        && incoming().followedAt == existing().followedAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'notificationsEnabled', 'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedUser()
+        && isValidId(followerUid)
+        && (followerUid == request.auth.uid || isAdmin());
+    }
+
+    // Strictly Private Home Page Likes (Zero liker identity exposure)
+    match /likes/{likeUid} {
+      allow get: if isVerifiedUser()
+        && isValidId(likeUid)
+        && (likeUid == request.auth.uid || isAdmin());
+
+      allow list: if isAdmin();
+
+      allow create: if isVerifiedUser()
+        && isValidId(likeUid)
+        && likeUid == request.auth.uid
+        && isValidSiteLike(incoming())
+        && incoming().likedAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isVerifiedUser()
+        && isValidId(likeUid)
+        && (likeUid == request.auth.uid || isAdmin());
+    }
+
+    // Strictly Private Website Star Ratings (1-5 stars + optional feedback)
+    match /ratings/{ratingUid} {
+      allow get: if isVerifiedUser()
+        && isValidId(ratingUid)
+        && (ratingUid == request.auth.uid || isAdmin());
+
+      allow list: if isAdmin();
+
+      allow create: if isVerifiedUser()
+        && isValidId(ratingUid)
+        && ratingUid == request.auth.uid
+        && isValidSiteRating(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(ratingUid)
+        && ratingUid == request.auth.uid
+        && isValidSiteRating(incoming())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'stars', 'comment', 'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedUser()
+        && isValidId(ratingUid)
+        && (ratingUid == request.auth.uid || isAdmin());
+    }
+
+    // Public Home Page Community Comments
+    match /homeComments/{commentId} {
+      allow get: if isValidId(commentId) && existing().isPublic == true;
+      allow list: if existing().isPublic == true;
+
+      allow create: if isVerifiedUser()
+        && isValidId(commentId)
+        && isValidHomeComment(incoming())
+        && incoming().createdAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isVerifiedUser()
+        && isValidId(commentId)
+        && (existing().authorUid == request.auth.uid || isAdmin());
+    }
+
+    // Public Non-PII Aggregate Counters (Atomically synced via batch/transaction with private docs)
+    match /publicStats/{statId} {
+      allow get: if isValidId(statId)
+        && statId == 'engagement'
+        && (resource == null || existing().isPublic == true);
+
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isValidId(statId)
+        && statId == 'engagement'
+        && isValidPublicStats(incoming())
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (incoming().followerCount == 1 && incoming().likeCount == 0 && incoming().ratingCount == 0 && incoming().ratingSum == 0
+            && existsAfter(/databases/$(database)/documents/followers/$(request.auth.uid))) ||
+          (incoming().followerCount == 0 && incoming().likeCount == 1 && incoming().ratingCount == 0 && incoming().ratingSum == 0
+            && existsAfter(/databases/$(database)/documents/likes/$(request.auth.uid))) ||
+          (incoming().followerCount == 0 && incoming().likeCount == 0 && incoming().ratingCount == 1
+            && existsAfter(/databases/$(database)/documents/ratings/$(request.auth.uid))
+            && incoming().ratingSum == getAfter(/databases/$(database)/documents/ratings/$(request.auth.uid)).data.stars)
+        );
+
+      allow update: if isVerifiedUser()
+        && isValidId(statId)
+        && statId == 'engagement'
+        && isValidPublicStats(incoming())
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          // Action: Follow (+1)
+          (incoming().diff(existing()).affectedKeys().hasOnly(['followerCount', 'updatedAt'])
+            && incoming().followerCount == existing().followerCount + 1
+            && !exists(/databases/$(database)/documents/followers/$(request.auth.uid))
+            && existsAfter(/databases/$(database)/documents/followers/$(request.auth.uid))) ||
+          // Action: Unfollow (-1)
+          (incoming().diff(existing()).affectedKeys().hasOnly(['followerCount', 'updatedAt'])
+            && incoming().followerCount == existing().followerCount - 1
+            && exists(/databases/$(database)/documents/followers/$(request.auth.uid))
+            && !existsAfter(/databases/$(database)/documents/followers/$(request.auth.uid))) ||
+          // Action: Like (+1)
+          (incoming().diff(existing()).affectedKeys().hasOnly(['likeCount', 'updatedAt'])
+            && incoming().likeCount == existing().likeCount + 1
+            && !exists(/databases/$(database)/documents/likes/$(request.auth.uid))
+            && existsAfter(/databases/$(database)/documents/likes/$(request.auth.uid))) ||
+          // Action: Unlike (-1)
+          (incoming().diff(existing()).affectedKeys().hasOnly(['likeCount', 'updatedAt'])
+            && incoming().likeCount == existing().likeCount - 1
+            && exists(/databases/$(database)/documents/likes/$(request.auth.uid))
+            && !existsAfter(/databases/$(database)/documents/likes/$(request.auth.uid))) ||
+          // Action: First Rating (+1 count, +stars sum)
+          (incoming().diff(existing()).affectedKeys().hasOnly(['ratingSum', 'ratingCount', 'updatedAt'])
+            && incoming().ratingCount == existing().ratingCount + 1
+            && !exists(/databases/$(database)/documents/ratings/$(request.auth.uid))
+            && existsAfter(/databases/$(database)/documents/ratings/$(request.auth.uid))
+            && incoming().ratingSum == existing().ratingSum + getAfter(/databases/$(database)/documents/ratings/$(request.auth.uid)).data.stars) ||
+          // Action: Update Existing Rating (delta stars)
+          (incoming().diff(existing()).affectedKeys().hasOnly(['ratingSum', 'updatedAt'])
+            && exists(/databases/$(database)/documents/ratings/$(request.auth.uid))
+            && existsAfter(/databases/$(database)/documents/ratings/$(request.auth.uid))
+            && incoming().ratingSum == existing().ratingSum - get(/databases/$(database)/documents/ratings/$(request.auth.uid)).data.stars + getAfter(/databases/$(database)/documents/ratings/$(request.auth.uid)).data.stars)
+        );
+
+      allow delete: if isAdmin() && isValidId(statId);
+    }
+
+    // Owner-Managed Site Branding & Logo Settings
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && existing().isPublic == true;
+      allow list: if existing().isPublic == true;
+
+      allow create: if isAdmin()
+        && isValidId(settingId)
+        && isValidSiteBranding(incoming())
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(settingId)
+        && isValidSiteBranding(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'logoUrl', 'brandHandle', 'tagline', 'logoShape', 'logoSize',
+          'defaultSound', 'isPublic', 'updatedBy', 'updatedAt'
+        ]);
+
+      allow delete: if isAdmin() && isValidId(settingId);
+    }
+
+    // Owner-Controlled Webpage Update, Refresh & Public Publication State
+    match /sitePublish/{docId} {
+      allow get: if isValidId(docId)
+        && docId == 'live'
+        && (resource == null || existing().isPublic == true || isAdmin());
+
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isValidId(docId)
+        && docId == 'live'
+        && isValidSitePublishState(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().publishedAt == request.time
+        && isAdmin();
+
+      allow update: if isVerifiedUser()
+        && isValidId(docId)
+        && docId == 'live'
+        && isValidSitePublishState(incoming())
+        && incoming().isPublic == existing().isPublic
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'visibility', 'announcement', 'maintenanceNote', 'releaseVersion',
+          'refreshNonce', 'updatedBy', 'updatedAt', 'publishedAt'
+        ])
+        && isAdmin();
+
+      allow delete: if isVerifiedUser()
+        && isValidId(docId)
+        && docId == 'live'
+        && isAdmin();
+    }
+
+    // Trusted Admin Role Registry (Server-managed only)
+    match /admins/{adminUid} {
+      allow get: if isVerifiedUser() && isValidId(adminUid) && request.auth.uid == adminUid;
+      allow list, create, update, delete: if false;
+    }
+  }
+}

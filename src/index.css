@@ -1,0 +1,967 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Noto Serif", "Noto Serif Devanagari", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-devanagari: "Noto Serif Devanagari", "Noto Serif", "Cormorant Garamond", Georgia, serif;
+}
+
+/* ============================================================================
+   Multi-Color Sanātana Dharma Devotional Themes (Light + Sandhya Evening Dark)
+   ============================================================================ */
+:root,
+[data-theme="saffron"] {
+  --theme-accent: #b53708;
+  --theme-accent-hover: #962d06;
+  --theme-accent-dark: #e06a3b;
+  --theme-accent-dark-bg: #c94414;
+  --theme-accent-soft: rgba(181, 55, 8, 0.1);
+  --theme-accent-soft-dark: rgba(224, 106, 59, 0.16);
+  --theme-page-bg: #f9f6f0;
+  --theme-surface-alt: #f2ede3;
+  --theme-border: #e4ddd0;
+  --theme-hero-wash: linear-gradient(135deg, rgba(181, 55, 8, 0.08) 0%, rgba(217, 119, 6, 0.05) 55%, rgba(249, 246, 240, 0) 100%);
+  --theme-hero-wash-dark: linear-gradient(135deg, rgba(224, 106, 59, 0.14) 0%, rgba(217, 119, 6, 0.06) 55%, rgba(20, 18, 16, 0) 100%);
+}
+
+[data-theme="peacock"] {
+  --theme-accent: #0e5a7a;
+  --theme-accent-hover: #0a4661;
+  --theme-accent-dark: #38bdf8;
+  --theme-accent-dark-bg: #0284c7;
+  --theme-accent-soft: rgba(14, 90, 122, 0.11);
+  --theme-accent-soft-dark: rgba(56, 189, 248, 0.16);
+  --theme-page-bg: #f3f7fa;
+  --theme-surface-alt: #e4eef5;
+  --theme-border: #cddfe9;
+  --theme-hero-wash: linear-gradient(135deg, rgba(14, 90, 122, 0.11) 0%, rgba(13, 148, 136, 0.06) 55%, rgba(243, 247, 250, 0) 100%);
+  --theme-hero-wash-dark: linear-gradient(135deg, rgba(56, 189, 248, 0.14) 0%, rgba(20, 184, 166, 0.08) 55%, rgba(20, 18, 16, 0) 100%);
+}
+
+[data-theme="tulsi"] {
+  --theme-accent: #166534;
+  --theme-accent-hover: #14532d;
+  --theme-accent-dark: #4ade80;
+  --theme-accent-dark-bg: #15803d;
+  --theme-accent-soft: rgba(22, 101, 52, 0.11);
+  --theme-accent-soft-dark: rgba(74, 222, 128, 0.15);
+  --theme-page-bg: #f3f8f4;
+  --theme-surface-alt: #e4f0e7;
+  --theme-border: #cde2d3;
+  --theme-hero-wash: linear-gradient(135deg, rgba(22, 101, 52, 0.1) 0%, rgba(161, 98, 7, 0.05) 55%, rgba(243, 248, 244, 0) 100%);
+  --theme-hero-wash-dark: linear-gradient(135deg, rgba(74, 222, 128, 0.13) 0%, rgba(234, 179, 8, 0.06) 55%, rgba(20, 18, 16, 0) 100%);
+}
+
+[data-theme="lotus"] {
+  --theme-accent: #a61e4d;
+  --theme-accent-hover: #86163d;
+  --theme-accent-dark: #f472b6;
+  --theme-accent-dark-bg: #be185d;
+  --theme-accent-soft: rgba(166, 30, 77, 0.1);
+  --theme-accent-soft-dark: rgba(244, 114, 182, 0.16);
+  --theme-page-bg: #fbf4f6;
+  --theme-surface-alt: #f4e4ea;
+  --theme-border: #e8ced8;
+  --theme-hero-wash: linear-gradient(135deg, rgba(166, 30, 77, 0.1) 0%, rgba(217, 119, 6, 0.05) 55%, rgba(251, 244, 246, 0) 100%);
+  --theme-hero-wash-dark: linear-gradient(135deg, rgba(244, 114, 182, 0.14) 0%, rgba(217, 119, 6, 0.06) 55%, rgba(20, 18, 16, 0) 100%);
+}
+
+[data-theme="royal"] {
+  --theme-accent: #6b21a8;
+  --theme-accent-hover: #581c87;
+  --theme-accent-dark: #c084fc;
+  --theme-accent-dark-bg: #7e22ce;
+  --theme-accent-soft: rgba(107, 33, 168, 0.1);
+  --theme-accent-soft-dark: rgba(192, 132, 252, 0.16);
+  --theme-page-bg: #f7f4fb;
+  --theme-surface-alt: #ece4f6;
+  --theme-border: #dcd0ec;
+  --theme-hero-wash: linear-gradient(135deg, rgba(107, 33, 168, 0.1) 0%, rgba(217, 119, 6, 0.05) 55%, rgba(247, 244, 251, 0) 100%);
+  --theme-hero-wash-dark: linear-gradient(135deg, rgba(192, 132, 252, 0.15) 0%, rgba(234, 179, 8, 0.06) 55%, rgba(20, 18, 16, 0) 100%);
+}
+
+[data-theme="marigold"] {
+  --theme-accent: #b45309;
+  --theme-accent-hover: #92400e;
+  --theme-accent-dark: #fbbf24;
+  --theme-accent-dark-bg: #d97706;
+  --theme-accent-soft: rgba(180, 83, 9, 0.11);
+  --theme-accent-soft-dark: rgba(251, 191, 36, 0.16);
+  --theme-page-bg: #fdf8ee;
+  --theme-surface-alt: #f6ead4;
+  --theme-border: #ead7b7;
+  --theme-hero-wash: linear-gradient(135deg, rgba(180, 83, 9, 0.12) 0%, rgba(234, 88, 12, 0.06) 55%, rgba(253, 248, 238, 0) 100%);
+  --theme-hero-wash-dark: linear-gradient(135deg, rgba(251, 191, 36, 0.15) 0%, rgba(234, 88, 12, 0.07) 55%, rgba(20, 18, 16, 0) 100%);
+}
+
+[data-theme="kailash"] {
+  --theme-accent: #334155;
+  --theme-accent-hover: #1e293b;
+  --theme-accent-dark: #94a3b8;
+  --theme-accent-dark-bg: #475569;
+  --theme-accent-soft: rgba(51, 65, 85, 0.11);
+  --theme-accent-soft-dark: rgba(148, 163, 184, 0.18);
+  --theme-page-bg: #f4f6f9;
+  --theme-surface-alt: #e6ebf1;
+  --theme-border: #cfd8e3;
+  --theme-hero-wash: linear-gradient(135deg, rgba(51, 65, 85, 0.1) 0%, rgba(100, 116, 139, 0.06) 55%, rgba(244, 246, 249, 0) 100%);
+  --theme-hero-wash-dark: linear-gradient(135deg, rgba(148, 163, 184, 0.14) 0%, rgba(71, 85, 105, 0.08) 55%, rgba(20, 18, 16, 0) 100%);
+}
+
+[data-theme="surya"] {
+  --theme-accent: #9f1239;
+  --theme-accent-hover: #881337;
+  --theme-accent-dark: #fb7185;
+  --theme-accent-dark-bg: #be123c;
+  --theme-accent-soft: rgba(159, 18, 57, 0.1);
+  --theme-accent-soft-dark: rgba(251, 113, 133, 0.16);
+  --theme-page-bg: #fcf4f4;
+  --theme-surface-alt: #f6e4e4;
+  --theme-border: #e9cccc;
+  --theme-hero-wash: linear-gradient(135deg, rgba(159, 18, 57, 0.1) 0%, rgba(234, 88, 12, 0.06) 55%, rgba(252, 244, 244, 0) 100%);
+  --theme-hero-wash-dark: linear-gradient(135deg, rgba(251, 113, 133, 0.14) 0%, rgba(234, 88, 12, 0.07) 55%, rgba(20, 18, 16, 0) 100%);
+}
+
+[data-theme="vaikuntha"] {
+  --theme-accent: #1d4ed8;
+  --theme-accent-hover: #1e40af;
+  --theme-accent-dark: #60a5fa;
+  --theme-accent-dark-bg: #2563eb;
+  --theme-accent-soft: rgba(29, 78, 216, 0.1);
+  --theme-accent-soft-dark: rgba(96, 165, 250, 0.16);
+  --theme-page-bg: #f2f5fc;
+  --theme-surface-alt: #e3eafa;
+  --theme-border: #cbd7f3;
+  --theme-hero-wash: linear-gradient(135deg, rgba(29, 78, 216, 0.1) 0%, rgba(14, 165, 233, 0.06) 55%, rgba(242, 245, 252, 0) 100%);
+  --theme-hero-wash-dark: linear-gradient(135deg, rgba(96, 165, 250, 0.14) 0%, rgba(56, 189, 248, 0.07) 55%, rgba(20, 18, 16, 0) 100%);
+}
+
+[data-theme="sandalwood"] {
+  --theme-accent: #78350f;
+  --theme-accent-hover: #5c2709;
+  --theme-accent-dark: #f59e0b;
+  --theme-accent-dark-bg: #b45309;
+  --theme-accent-soft: rgba(120, 53, 15, 0.11);
+  --theme-accent-soft-dark: rgba(245, 158, 11, 0.16);
+  --theme-page-bg: #faf5ee;
+  --theme-surface-alt: #efe5d6;
+  --theme-border: #dfceb6;
+  --theme-hero-wash: linear-gradient(135deg, rgba(120, 53, 15, 0.11) 0%, rgba(180, 83, 9, 0.06) 55%, rgba(250, 245, 238, 0) 100%);
+  --theme-hero-wash-dark: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(180, 83, 9, 0.07) 55%, rgba(20, 18, 16, 0) 100%);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--theme-page-bg);
+    color-scheme: light;
+  }
+
+  html.dark {
+    background-color: #141210;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* ============================================================================
+   Uniform Editorial Heading Scale (Consistent Font Size Across All Pages & Tabs)
+   ============================================================================ */
+:root {
+  --heading-h1-size: clamp(1.85rem, 2.75vw, 2.45rem);
+  --heading-h2-size: clamp(1.35rem, 1.85vw, 1.65rem);
+  --heading-h3-size: clamp(1.08rem, 1.3vw, 1.22rem);
+  --heading-h4-size: 0.975rem;
+}
+
+main h1 {
+  font-size: var(--heading-h1-size) !important;
+  line-height: 1.18 !important;
+}
+
+main h2:not(.text-xs):not(.text-sm) {
+  font-size: var(--heading-h2-size) !important;
+  line-height: 1.26 !important;
+}
+
+main h3:not(.text-xs):not(.text-sm) {
+  font-size: var(--heading-h3-size) !important;
+  line-height: 1.32 !important;
+}
+
+main h4:not(.text-xs) {
+  font-size: var(--heading-h4-size) !important;
+  line-height: 1.35 !important;
+}
+
+/* Global Theme Token Binding — dynamically re-themes warm saffron/parchment surfaces in light mode without breaking dark mode */
+html:not(.dark)[data-theme]:not([data-theme="saffron"]) .bg-\[\#F9F6F0\] {
+  background-color: var(--theme-page-bg) !important;
+}
+html:not(.dark)[data-theme]:not([data-theme="saffron"]) .bg-\[\#F9F6F0\]\/95 {
+  background-color: color-mix(in srgb, var(--theme-page-bg) 95%, transparent) !important;
+}
+html:not(.dark)[data-theme]:not([data-theme="saffron"]) .bg-\[\#F2EDE3\] {
+  background-color: var(--theme-surface-alt) !important;
+}
+html:not(.dark)[data-theme]:not([data-theme="saffron"]) .border-\[\#E4DDD0\] {
+  border-color: var(--theme-border) !important;
+}
+html:not(.dark)[data-theme]:not([data-theme="saffron"]) .border-\[\#E4DDD0\]\/80 {
+  border-color: color-mix(in srgb, var(--theme-border) 80%, transparent) !important;
+}
+
+html[data-theme] .bg-\[\#B53708\] {
+  background-color: var(--theme-accent) !important;
+}
+html[data-theme] .hover\:bg-\[\#962D06\]:hover {
+  background-color: var(--theme-accent-hover) !important;
+}
+html[data-theme] .bg-\[\#B53708\]\/10 {
+  background-color: var(--theme-accent-soft) !important;
+}
+html[data-theme] .text-\[\#B53708\] {
+  color: var(--theme-accent) !important;
+}
+html[data-theme] .hover\:text-\[\#B53708\]:hover {
+  color: var(--theme-accent) !important;
+}
+html[data-theme] .group:hover .group-hover\:text-\[\#B53708\] {
+  color: var(--theme-accent) !important;
+}
+html[data-theme] .border-\[\#B53708\] {
+  border-color: var(--theme-accent) !important;
+}
+html[data-theme] .hover\:border-\[\#B53708\]:hover,
+html[data-theme] .hover\:border-\[\#B53708\]\/60:hover,
+html[data-theme] .focus\:border-\[\#B53708\]:focus {
+  border-color: var(--theme-accent) !important;
+}
+html[data-theme] .accent-\[\#B53708\] {
+  accent-color: var(--theme-accent) !important;
+}
+html[data-theme] .focus-visible\:outline-\[\#B53708\]:focus-visible {
+  outline-color: var(--theme-accent) !important;
+}
+
+/* Dark mode theme accents */
+html.dark[data-theme] .dark\:text-\[\#E06A3B\] {
+  color: var(--theme-accent-dark) !important;
+}
+html.dark[data-theme] .dark\:hover\:text-\[\#E06A3B\]:hover,
+html.dark[data-theme] .group:hover .dark\:group-hover\:text-\[\#E06A3B\] {
+  color: var(--theme-accent-dark) !important;
+}
+html.dark[data-theme] .dark\:border-\[\#E06A3B\] {
+  border-color: var(--theme-accent-dark) !important;
+}
+html.dark[data-theme] .dark\:bg-\[\#C94414\] {
+  background-color: var(--theme-accent-dark-bg) !important;
+}
+html.dark[data-theme] .dark\:bg-\[\#E06A3B\] {
+  background-color: var(--theme-accent-dark) !important;
+}
+html.dark[data-theme] .dark\:bg-\[\#E06A3B\]\/15 {
+  background-color: var(--theme-accent-soft-dark) !important;
+}
+
+.theme-hero-wash {
+  background-image: var(--theme-hero-wash);
+}
+html.dark .theme-hero-wash {
+  background-image: var(--theme-hero-wash-dark);
+}
+
+.font-devanagari {
+  font-family: var(--font-devanagari);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   User Typography & Text Style Customizer (Font Style, Bold, Italic, Underline, Color)
+   Scoped to readable content & lyrics so buttons and inputs stay crisp and accessible
+   ============================================================================ */
+.custom-typography-scope[data-custom-font="true"],
+.custom-typography-scope[data-custom-font="true"] h1,
+.custom-typography-scope[data-custom-font="true"] h2,
+.custom-typography-scope[data-custom-font="true"] h3,
+.custom-typography-scope[data-custom-font="true"] h4,
+.custom-typography-scope[data-custom-font="true"] p,
+.custom-typography-scope[data-custom-font="true"] blockquote,
+.custom-typography-scope[data-custom-font="true"] pre,
+.custom-typography-scope[data-custom-font="true"] .font-serif,
+.custom-typography-scope[data-custom-font="true"] .font-devanagari {
+  font-family: var(--user-font-family) !important;
+}
+
+.custom-typography-scope[data-font-bold="true"] h1,
+.custom-typography-scope[data-font-bold="true"] h2,
+.custom-typography-scope[data-font-bold="true"] h3,
+.custom-typography-scope[data-font-bold="true"] h4,
+.custom-typography-scope[data-font-bold="true"] p,
+.custom-typography-scope[data-font-bold="true"] blockquote,
+.custom-typography-scope[data-font-bold="true"] pre,
+.custom-typography-scope[data-font-bold="true"] article button {
+  font-weight: 700 !important;
+}
+
+.custom-typography-scope[data-font-italic="true"] h1,
+.custom-typography-scope[data-font-italic="true"] h2,
+.custom-typography-scope[data-font-italic="true"] h3,
+.custom-typography-scope[data-font-italic="true"] h4,
+.custom-typography-scope[data-font-italic="true"] p,
+.custom-typography-scope[data-font-italic="true"] blockquote,
+.custom-typography-scope[data-font-italic="true"] pre {
+  font-style: italic !important;
+}
+
+.custom-typography-scope[data-font-underline="true"] h1,
+.custom-typography-scope[data-font-underline="true"] h2,
+.custom-typography-scope[data-font-underline="true"] h3,
+.custom-typography-scope[data-font-underline="true"] p,
+.custom-typography-scope[data-font-underline="true"] blockquote,
+.custom-typography-scope[data-font-underline="true"] pre {
+  text-decoration: underline !important;
+  text-decoration-thickness: 1.25px;
+  text-underline-offset: 4px;
+}
+
+.custom-typography-scope[data-font-color="custom"] h1,
+.custom-typography-scope[data-font-color="custom"] h2,
+.custom-typography-scope[data-font-color="custom"] h3,
+.custom-typography-scope[data-font-color="custom"] h4,
+.custom-typography-scope[data-font-color="custom"] p,
+.custom-typography-scope[data-font-color="custom"] blockquote,
+.custom-typography-scope[data-font-color="custom"] pre,
+.custom-typography-scope[data-font-color="custom"] h2 button,
+.custom-typography-scope[data-font-color="custom"] h3 button {
+  color: var(--user-font-color) !important;
+}
+
+/* ============================================================================
+   Dedicated Indic Script Font Rendering per Selected Website Language
+   ============================================================================ */
+html[lang="hi"] body,
+html[lang="mr"] body,
+html[lang="sa"] body {
+  font-family: "Noto Serif Devanagari", "Plus Jakarta Sans", sans-serif;
+}
+html[lang="te"] body {
+  font-family: "Noto Sans Telugu", "Plus Jakarta Sans", sans-serif;
+}
+html[lang="ta"] body {
+  font-family: "Noto Sans Tamil", "Plus Jakarta Sans", sans-serif;
+}
+html[lang="kn"] body {
+  font-family: "Noto Sans Kannada", "Plus Jakarta Sans", sans-serif;
+}
+html[lang="ml"] body {
+  font-family: "Noto Sans Malayalam", "Plus Jakarta Sans", sans-serif;
+}
+html[lang="gu"] body {
+  font-family: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
+}
+html[lang="bn"] body,
+html[lang="as"] body {
+  font-family: "Noto Sans Bengali", "Plus Jakarta Sans", sans-serif;
+}
+html[lang="pa"] body {
+  font-family: "Noto Sans Gurmukhi", "Plus Jakarta Sans", sans-serif;
+}
+html[lang="or"] body {
+  font-family: "Noto Sans Oriya", "Plus Jakarta Sans", sans-serif;
+}
+
+/* ============================================================================
+   Enhanced Focus Reading Mode — Calmer Spacing & Effortless Legibility Across All Scripts
+   ============================================================================ */
+html.reading-focus-mode main p,
+html.reading-focus-mode main li,
+html.reading-focus-mode main blockquote {
+  line-height: 2.05 !important;
+  letter-spacing: 0.015em;
+}
+
+html.reading-focus-mode main article {
+  box-shadow: 0 2px 14px rgba(181, 55, 8, 0.06);
+}
+
+html.reading-focus-mode.dark main article {
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* ============================================================================
+   Sacred Glowing Surya (Sun) & Chandra (Moon) Trimurti Celestial Emblems
+   ============================================================================ */
+@keyframes suryaRadiance {
+  0%, 100% {
+    opacity: 0.88;
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.72)) drop-shadow(0 0 18px rgba(234, 88, 12, 0.42));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.95)) drop-shadow(0 0 28px rgba(234, 88, 12, 0.65));
+  }
+}
+
+@keyframes chandraRadiance {
+  0%, 100% {
+    opacity: 0.88;
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px rgba(147, 197, 253, 0.75)) drop-shadow(0 0 18px rgba(226, 232, 240, 0.45));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 14px rgba(191, 219, 254, 0.98)) drop-shadow(0 0 28px rgba(148, 163, 184, 0.68));
+  }
+}
+
+.surya-celestial-glow {
+  animation: suryaRadiance 3.6s ease-in-out infinite;
+  will-change: transform, opacity, filter;
+}
+
+.chandra-celestial-glow {
+  animation: chandraRadiance 4.2s ease-in-out infinite;
+  will-change: transform, opacity, filter;
+}
+
+/* ============================================================================
+   Continuous Sacred Golden Glow — Brand Title (OnlyDevotional9), Sub-Tabs & Tirupati Temple
+   ============================================================================ */
+@keyframes lightBrandHalo {
+  0%, 100% {
+    text-shadow:
+      0 0 8px rgba(255, 255, 255, 0.95),
+      0 0 16px rgba(254, 243, 199, 0.78),
+      0 1px 0 rgba(255, 255, 255, 0.9);
+    filter: drop-shadow(0 0 5px rgba(255, 251, 235, 0.95));
+  }
+  50% {
+    text-shadow:
+      0 0 12px rgba(255, 255, 255, 1),
+      0 0 24px rgba(253, 230, 138, 0.92),
+      0 0 34px rgba(255, 255, 255, 0.85);
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.98));
+  }
+}
+
+@keyframes goldenBrandShimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 7px rgba(245, 158, 11, 0.65)) drop-shadow(0 0 16px rgba(251, 191, 36, 0.45));
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: drop-shadow(0 0 13px rgba(253, 224, 71, 0.96)) drop-shadow(0 0 26px rgba(245, 158, 11, 0.72));
+  }
+}
+
+/* Day / Light Mode: crisp black text with a soft luminous lighter glow */
+.golden-brand-glow {
+  color: #0b0a09 !important;
+  background-image: none;
+  animation: lightBrandHalo 3.2s ease-in-out infinite;
+  will-change: filter, text-shadow;
+}
+
+/* Night / Dark Mode: luminous shimmering golden metallic glow */
+html.dark .golden-brand-glow {
+  background-image: linear-gradient(
+    110deg,
+    #d97706 0%,
+    #fbbf24 26%,
+    #fef3c7 50%,
+    #f59e0b 74%,
+    #d97706 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  text-shadow: none;
+  animation: goldenBrandShimmer 3.4s ease-in-out infinite;
+  will-change: background-position, filter;
+}
+
+/* Calm, eye-friendly tab & subtab styling (replaces harsh pulsing yellow glow) */
+.golden-subtab-glow,
+[role="tablist"] [role="tab"] {
+  animation: none;
+  border-color: rgba(186, 162, 132, 0.42);
+  box-shadow: 0 1px 2px rgba(48, 36, 24, 0.04);
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.golden-subtab-glow:hover,
+[role="tablist"] [role="tab"]:hover {
+  border-color: rgba(168, 128, 84, 0.58);
+  box-shadow: 0 2px 6px rgba(96, 68, 38, 0.08);
+}
+
+html.dark .golden-subtab-glow,
+html.dark [role="tablist"] [role="tab"] {
+  border-color: rgba(168, 140, 108, 0.24);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+html.dark .golden-subtab-glow:hover,
+html.dark [role="tablist"] [role="tab"]:hover {
+  border-color: rgba(208, 174, 128, 0.42);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+.golden-subtab-active,
+[role="tablist"] [role="tab"][aria-selected="true"] {
+  animation: none;
+  border-color: rgba(176, 124, 72, 0.62) !important;
+  box-shadow:
+    0 1px 3px rgba(92, 58, 28, 0.09),
+    inset 0 1px 0 rgba(255, 252, 245, 0.65);
+}
+
+html.dark .golden-subtab-active,
+html.dark [role="tablist"] [role="tab"][aria-selected="true"] {
+  border-color: rgba(212, 172, 122, 0.5) !important;
+  box-shadow:
+    0 1px 6px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 236, 205, 0.08);
+}
+
+@keyframes goldenTempleAura {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    filter:
+      drop-shadow(0 0 10px rgba(245, 158, 11, 0.62))
+      drop-shadow(0 0 22px rgba(217, 119, 6, 0.38));
+  }
+  50% {
+    transform: translateY(-2px) scale(1.035);
+    filter:
+      drop-shadow(0 0 18px rgba(251, 191, 36, 0.95))
+      drop-shadow(0 0 36px rgba(217, 119, 6, 0.62));
+  }
+}
+
+.golden-temple-glow {
+  animation: goldenTempleAura 3.4s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+@keyframes templeTourProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.temple-tour-progress-bar {
+  transform-origin: left center;
+  animation: templeTourProgress 5000ms linear forwards;
+  will-change: transform;
+}
+
+.temple-tour-progress-paused {
+  animation-play-state: paused;
+}
+
+/* ============================================================================
+   JAPA MALA SOFT RIPPLE & HAPTIC SIMULATION ANIMATIONS
+   ============================================================================ */
+
+@keyframes japaSvgBeadRipple {
+  0% {
+    transform: scale(1);
+    opacity: 0.78;
+  }
+  45% {
+    opacity: 0.38;
+  }
+  100% {
+    transform: scale(5.4);
+    opacity: 0;
+  }
+}
+
+@keyframes japaSvgBeadRippleSecondary {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.62;
+  }
+  100% {
+    transform: scale(7.4);
+    opacity: 0;
+  }
+}
+
+@keyframes japaOuterHaloRipple {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.52;
+  }
+  100% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+}
+
+@keyframes japaMedallionRipple {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.42;
+  }
+  45% {
+    opacity: 0.22;
+  }
+  100% {
+    transform: scale(7.2);
+    opacity: 0;
+  }
+}
+
+@keyframes japaMedallionRippleMilestone {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.58;
+  }
+  35% {
+    opacity: 0.34;
+  }
+  100% {
+    transform: scale(8.8);
+    opacity: 0;
+  }
+}
+
+@keyframes japaHapticTap {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  24% {
+    transform: scale(0.952) translateY(1.2px);
+  }
+  62% {
+    transform: scale(1.018) translateY(-0.5px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes japaHapticMilestone {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  18% {
+    transform: scale(0.942) translateY(1.5px);
+  }
+  42% {
+    transform: scale(1.032) translateY(-1px);
+  }
+  64% {
+    transform: scale(0.982) translateY(0.5px);
+  }
+  82% {
+    transform: scale(1.014) translateY(0);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes japaHapticComplete {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.42);
+  }
+  20% {
+    transform: scale(0.935);
+  }
+  46% {
+    transform: scale(1.045);
+    box-shadow: 0 0 28px 6px rgba(217, 119, 6, 0.32);
+  }
+  70% {
+    transform: scale(0.985);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(217, 119, 6, 0);
+  }
+}
+
+@keyframes japaRingHapticA {
+  0% {
+    transform: scale(1);
+  }
+  28% {
+    transform: scale(0.991);
+  }
+  68% {
+    transform: scale(1.006);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes japaRingHapticB {
+  0% {
+    transform: scale(1);
+  }
+  28% {
+    transform: scale(0.991);
+  }
+  68% {
+    transform: scale(1.006);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes japaBeadPop {
+  0% {
+    transform: scale(1.65);
+  }
+  65% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes japaHapticBadgePing {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.16) rotate(-5deg);
+  }
+  65% {
+    transform: scale(0.96) rotate(4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.japa-svg-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: japaSvgBeadRipple 740ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.japa-svg-ripple-secondary {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: japaSvgBeadRippleSecondary 940ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.japa-outer-halo-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: japaOuterHaloRipple 860ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.japa-medallion-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: japaMedallionRipple 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.japa-medallion-ripple-milestone {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: japaMedallionRippleMilestone 960ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.japa-haptic-tap {
+  animation: japaHapticTap 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.japa-haptic-milestone {
+  animation: japaHapticMilestone 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.japa-haptic-complete {
+  animation: japaHapticComplete 580ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, box-shadow;
+}
+
+.japa-ring-haptic-a {
+  animation: japaRingHapticA 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.japa-ring-haptic-b {
+  animation: japaRingHapticB 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.japa-bead-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: japaBeadPop 290ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.japa-haptic-badge-ping {
+  animation: japaHapticBadgePing 260ms ease-out;
+  will-change: transform;
+}
+
+@keyframes japaSvgBeadRippleTertiary {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  24% {
+    opacity: 0.44;
+  }
+  100% {
+    transform: scale(9.2);
+    opacity: 0;
+  }
+}
+
+@keyframes japaSoundwaveRay {
+  0% {
+    transform: scaleY(0.35);
+    opacity: 0;
+  }
+  20% {
+    transform: scaleY(1.25);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scaleY(1.85);
+    opacity: 0;
+  }
+}
+
+@keyframes japaAdjacentBeadNudge {
+  0% {
+    transform: scale(1);
+  }
+  38% {
+    transform: scale(1.24);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes japaCountFloat {
+  0% {
+    transform: translate(-50%, 0) scale(0.85);
+    opacity: 0;
+  }
+  20% {
+    transform: translate(-50%, -8px) scale(1.04);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -30px) scale(0.96);
+    opacity: 0;
+  }
+}
+
+@keyframes japaLotusBloomWave {
+  0% {
+    transform: scale(0.45) rotate(0deg);
+    opacity: 0.65;
+  }
+  55% {
+    opacity: 0.36;
+  }
+  100% {
+    transform: scale(1.55) rotate(22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes japaStudioBarPulse {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+.japa-svg-ripple-tertiary {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: japaSvgBeadRippleTertiary 1080ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.japa-soundwave-ray {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: japaSoundwaveRay 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.japa-adjacent-nudge {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: japaAdjacentBeadNudge 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.japa-count-float {
+  animation: japaCountFloat 780ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.japa-lotus-bloom-wave {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: japaLotusBloomWave 1150ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.japa-studio-bar-pulse {
+  animation: japaStudioBarPulse 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

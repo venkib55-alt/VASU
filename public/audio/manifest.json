@@ -1,0 +1,363 @@
+{
+  "name": "OnlyDevotional9 Authentic Sacred Chants & Indian Classical Solo Instruments Archive (51 Complete Sounds)",
+  "version": "8.5.0",
+  "assets": {
+    "om": {
+      "url": "/audio/instruments/om.mp3",
+      "title": "Sacred Vedic Om Mantra Chanting (136.1 Hz Resonance)",
+      "attribution": "Original Vocal Om Mantra Chanting (Archive.org CC BY 3.0)",
+      "baseBpm": 60,
+      "crossfadeSec": 2.4
+    },
+    "om-namah-shivaya": {
+      "url": "/audio/instruments/om-namah-shivaya.mp3?v=8",
+      "title": "Om Namah Shivaya — Authentic Panchakshara Temple Chanting",
+      "attribution": "Original Traditional Musical Shiva Panchakshara Chanting (Archive.org)",
+      "baseBpm": 66,
+      "crossfadeSec": 1.6
+    },
+    "maha-mrityunjaya": {
+      "url": "/audio/instruments/maha-mrityunjaya.mp3?v=8",
+      "title": "Maha Mrityunjaya Mantra — Authentic Vedic Healing Chanting",
+      "attribution": "Original Traditional Musical Maha Mrityunjaya Chanting (Archive.org)",
+      "baseBpm": 64,
+      "crossfadeSec": 1.6
+    },
+    "om-namo-venkatesaya": {
+      "url": "/audio/instruments/om-namo-venkatesaya.mp3?v=8",
+      "title": "Om Namo Venkatesaya — Original Tirumala Musical Chanting",
+      "attribution": "Original Traditional Om Namo Venkatesaya Devotional Chanting (Archive.org)",
+      "baseBpm": 64,
+      "crossfadeSec": 1.6
+    },
+    "gayatri-mantra": {
+      "url": "/audio/instruments/gayatri-mantra.mp3?v=8",
+      "title": "Gayatri Mantra — Authentic Vedic Musical Mahamantra Chanting",
+      "attribution": "Original Traditional Musical Gayatri Mantra Chanting (Archive.org)",
+      "baseBpm": 62,
+      "crossfadeSec": 1.6
+    },
+    "swamiye-sharanam-ayyappa": {
+      "url": "/audio/instruments/swamiye-sharanam-ayyappa.mp3?v=8",
+      "title": "Swamiye Sharanam Ayyappa — Original Sabarimala Devotional Chant",
+      "attribution": "Original Traditional Sabarimala Ayyappa Sharanam Chanting (Archive.org)",
+      "baseBpm": 68,
+      "crossfadeSec": 1.6
+    },
+    "sri-ram-jaya-ram": {
+      "url": "/audio/instruments/sri-ram-jaya-ram.mp3?v=8",
+      "title": "Sri Ram Jaya Ram Jaya Jaya Ram — Original Taraka Sankirtan",
+      "attribution": "Original Traditional Musical Sri Ram Taraka Mantra Chanting (Archive.org)",
+      "baseBpm": 72,
+      "crossfadeSec": 1.6
+    },
+    "sri-krishna-govind": {
+      "url": "/audio/instruments/sri-krishna-govind.mp3?v=8",
+      "title": "Sri Krishna Govind Hare Murari — Original Vrindavan Chanting",
+      "attribution": "Original Traditional Vrindavan Krishna Devotional Chanting (Archive.org)",
+      "baseBpm": 72,
+      "crossfadeSec": 1.6
+    },
+    "om-gam-ganapataye": {
+      "url": "/audio/instruments/om-gam-ganapataye.mp3?v=8",
+      "title": "Om Gam Ganapataye Namaha — Original Ganesha Musical Chanting",
+      "attribution": "Original Traditional Ganesha Moola Mantra Chanting (Archive.org)",
+      "baseBpm": 68,
+      "crossfadeSec": 1.6
+    },
+    "om-namo-narayanaya": {
+      "url": "/audio/instruments/om-namo-narayanaya.mp3?v=9",
+      "title": "Om Namo Narayanaya — Original Serene Temple Musical Chanting",
+      "attribution": "Original Traditional Male Vocal Ashtakshara Narayana Chanting (Archive.org)",
+      "baseBpm": 64,
+      "crossfadeSec": 1.6
+    },
+    "om-namo-vasudevaya": {
+      "url": "/audio/instruments/om-namo-vasudevaya.mp3?v=8",
+      "title": "Om Namo Bhagavate Vasudevaya — Original Dwadashakshara Chant",
+      "attribution": "Original Traditional Musical Vasudevaya Mantra Chanting (Archive.org)",
+      "baseBpm": 64,
+      "crossfadeSec": 1.6
+    },
+    "sri-anjaneyam": {
+      "url": "/audio/instruments/sri-anjaneyam.mp3?v=9",
+      "title": "Sri Anjaneyam — Original Manojavam Hanuman Dhyana Chanting",
+      "attribution": "Original Traditional Male Vocal & Chorus Hanuman Mantra Chanting (Archive.org)",
+      "baseBpm": 68,
+      "crossfadeSec": 1.4
+    },
+    "om-narasimhaya": {
+      "url": "/audio/instruments/om-narasimhaya.mp3?v=8",
+      "title": "Om Narasimhaya — Original Ugram Viram Narasimha Musical Chant",
+      "attribution": "Original Traditional Musical Narasimha Maha Mantra Chanting (Archive.org)",
+      "baseBpm": 70,
+      "crossfadeSec": 1.6
+    },
+    "lakshmi-mantram": {
+      "url": "/audio/instruments/lakshmi-mantram.mp3?v=10",
+      "title": "Lakshmi Mantram — Original Sri Mahalakshmi Ashtakam Chanting",
+      "attribution": "Original Native Indian Devotional Sri Mahalakshmi Ashtakam Recital (Archive.org)",
+      "baseBpm": 66,
+      "crossfadeSec": 1.6
+    },
+    "durga-mantra": {
+      "url": "/audio/instruments/durga-mantra.mp3?v=8",
+      "title": "Durga Mantra — Original Mahishasura Mardini Stotram Chanting",
+      "attribution": "Original Traditional Aigiri Nandini Devi Devotional Chanting (Archive.org)",
+      "baseBpm": 76,
+      "crossfadeSec": 1.6
+    },
+    "om-saravana-bhava": {
+      "url": "/audio/instruments/om-saravana-bhava.mp3?v=8",
+      "title": "Subrahmanya Bhujangam — Original Lord Murugan Temple Chanting",
+      "attribution": "Original Traditional Sri Subrahmanya Bhujangam Recital (Archive.org)",
+      "baseBpm": 70,
+      "crossfadeSec": 1.6
+    },
+    "saraswati-mantra": {
+      "url": "/audio/instruments/saraswati-mantra.mp3?v=8",
+      "title": "Saraswati Vandana — Original Maa Saraswati Musical Chanting",
+      "attribution": "Original Traditional Musical Saraswati Vandana Chanting (Archive.org)",
+      "baseBpm": 68,
+      "crossfadeSec": 1.6
+    },
+    "surya-mantra": {
+      "url": "/audio/instruments/surya-mantra.mp3?v=8",
+      "title": "Aditya Hrudayam — Original Classical Surya Devotional Chanting",
+      "attribution": "Bombay Sisters — Traditional Classical Aditya Hrudayam Chanting (Archive.org)",
+      "baseBpm": 72,
+      "crossfadeSec": 1.6
+    },
+    "shani-mantra": {
+      "url": "/audio/instruments/shani-mantra.mp3?v=8",
+      "title": "Shani Maha Mantra — Original Neelanjana Samabhasam Chanting",
+      "attribution": "Original Traditional Navagraha Shani Mantra Chanting (Archive.org)",
+      "baseBpm": 66,
+      "crossfadeSec": 1.1
+    },
+    "tanpura": {
+      "url": "/audio/instruments/tanpura.mp3",
+      "title": "Concert Miraj Tanpura Drone (C# / Kali 1)",
+      "attribution": "Studio 12-Pitch Tanpura Drone Archive",
+      "baseBpm": 72,
+      "crossfadeSec": 2.5
+    },
+    "shruti-box": {
+      "url": "synth://shruti-box",
+      "title": "Authentic Hand-Pumped Shruti Box (Surpeti Sa–Pa–Sa Free-Reed Drone)",
+      "attribution": "Physically-Modeled Teak Surpeti Free-Reed Acoustic Engine (Kali 1 / C#)",
+      "baseBpm": 70,
+      "crossfadeSec": 2.5
+    },
+    "bells": {
+      "url": "/audio/instruments/bells.mp3?v=4",
+      "title": "Sacred Hindu Mandir Brass Ghanta Bells (Pure Sanctum Recording)",
+      "attribution": "Authentic Indian Village Mandir Brass Ghanta Archive (Loudness-Mastered)",
+      "baseBpm": 68,
+      "crossfadeSec": 1.6
+    },
+    "shankha": {
+      "url": "/audio/instruments/shankha.mp3?v=4",
+      "title": "Authentic Hindu Puja Dakshinavarti Shankhanaad (3 Sacred Calls)",
+      "attribution": "Authentic Temple Puja Conch Shell Archive (Sanctum Resonance Master)",
+      "baseBpm": 64,
+      "crossfadeSec": 1.6
+    },
+    "damaru": {
+      "url": "/audio/instruments/damaru.mp3?v=11",
+      "title": "Authentic Shiva Damaru (Studio-Clean Solo Indian Damru)",
+      "attribution": "rsn267 — Studio AKG P420 Solo Indian Damru Recording (Noise-Gated Clean Master)",
+      "baseBpm": 100,
+      "crossfadeSec": 1.2
+    },
+    "bansuri": {
+      "url": "/audio/instruments/bansuri.mp3",
+      "title": "Bass Bansuri Bamboo Flute Solo (Tonic E)",
+      "attribution": "Bansuri Sample E Bass (Wikimedia Commons Public Domain)",
+      "baseBpm": 76,
+      "crossfadeSec": 2.0
+    },
+    "venu": {
+      "url": "/audio/instruments/venu.mp3?v=5",
+      "title": "Carnatic 8-Hole Venu Bamboo Flute Solo (Raga Hindolam)",
+      "attribution": "Vidwan N. Ramani — Carnatic Classical Venu Flute Recital (Archive.org)",
+      "baseBpm": 84,
+      "crossfadeSec": 2.0
+    },
+    "shehnai": {
+      "url": "/audio/instruments/shehnai.mp3",
+      "title": "Classical Temple Shehnai Solo Recital",
+      "attribution": "Pandit Ashok Kumar Chourasiya — National Cultural Audiovisual Archives (ICCR)",
+      "baseBpm": 84,
+      "crossfadeSec": 2.0
+    },
+    "nadaswaram": {
+      "url": "/audio/instruments/nadaswaram.mp3",
+      "title": "South Indian Temple Nadaswaram Solo (Alapana)",
+      "attribution": "T. N. Rajarathnam Pillai — All India Radio / DLI Classical Archive",
+      "baseBpm": 86,
+      "crossfadeSec": 2.0
+    },
+    "harmonium": {
+      "url": "/audio/instruments/harmonium.mp3?v=4",
+      "title": "Classical Indian Reed Harmonium Solo (Active Melodic Recital)",
+      "attribution": "Shri Suyog Kundalkar — National Cultural Audiovisual Archives (NCAA)",
+      "baseBpm": 84,
+      "crossfadeSec": 1.8
+    },
+    "sundari": {
+      "url": "/audio/instruments/sundari.mp3?v=5",
+      "title": "Temple Sundari Double-Reed Ensemble Recital",
+      "attribution": "Veerbhadrappa R. — Digital Library of India Archive (Archive.org)",
+      "baseBpm": 88,
+      "crossfadeSec": 1.9
+    },
+    "sitar": {
+      "url": "/audio/instruments/sitar.mp3",
+      "title": "Classical Sitar Solo in Raga Yaman",
+      "attribution": "Raga Yaman Solo Sitar (Wikimedia Commons CC BY-SA 3.0)",
+      "baseBpm": 84,
+      "crossfadeSec": 1.8
+    },
+    "veena": {
+      "url": "/audio/instruments/veena.mp3",
+      "title": "Carnatic Saraswati Veena Solo (Raga Kiravani)",
+      "attribution": "L. Ramakrishnan — Saraswati Veena (Wikimedia Commons CC0)",
+      "baseBpm": 78,
+      "crossfadeSec": 2.0
+    },
+    "rudra-veena": {
+      "url": "/audio/instruments/rudra-veena.mp3?v=5",
+      "title": "Classical Dhrupad Rudra Veena (Been) Solo Recital",
+      "attribution": "Ustad Zia Mohiuddin Dagar — National Cultural Audiovisual Archives (CCRT)",
+      "baseBpm": 66,
+      "crossfadeSec": 2.2
+    },
+    "chitraveena": {
+      "url": "/audio/instruments/chitraveena.mp3?v=5",
+      "title": "Carnatic Chitraveena (Gottuvadyam) Classical Recital",
+      "attribution": "Classical Gottuvadyam / Chitraveena Recital Archive (Archive.org)",
+      "baseBpm": 80,
+      "crossfadeSec": 2.0
+    },
+    "surbahar": {
+      "url": "/audio/instruments/surbahar.mp3?v=5",
+      "title": "Deep Bass Surbahar Classical Alap Recital",
+      "attribution": "Ustad Imrat Khan & Ustad Vilayat Khan — National Cultural Audiovisual Archives (NCAA)",
+      "baseBpm": 68,
+      "crossfadeSec": 2.2
+    },
+    "santoor": {
+      "url": "/audio/instruments/santoor.mp3",
+      "title": "Kashmiri Classical Santoor Solo Recital",
+      "attribution": "Ustad Harjinder Pal Singh — National Cultural Audiovisual Archives (ICCR)",
+      "baseBpm": 88,
+      "crossfadeSec": 1.8
+    },
+    "swarmandal": {
+      "url": "synth://swarmandal",
+      "title": "Authentic Classical Swarmandal Plucked Raga Harp (Raga Yaman)",
+      "attribution": "Physically-Modeled Karplus-Strong Swarmandal Harp Engine (C# Kalyan Thaat)",
+      "baseBpm": 82,
+      "crossfadeSec": 2.2
+    },
+    "violin": {
+      "url": "/audio/instruments/violin.mp3",
+      "title": "Carnatic Classical Solo Violin",
+      "attribution": "Arunachal Karthik — Carnatic Violin Recital Archive",
+      "baseBpm": 82,
+      "crossfadeSec": 2.0
+    },
+    "sarod": {
+      "url": "/audio/instruments/sarod.mp3",
+      "title": "Hindustani Classical Sarod Solo Recital",
+      "attribution": "Dr. Rajeev Chakraborty — National Cultural Audiovisual Archives (ICCR)",
+      "baseBpm": 82,
+      "crossfadeSec": 2.0
+    },
+    "esraj": {
+      "url": "/audio/instruments/esraj.mp3",
+      "title": "Bowed Indian Classical String Solo (Esraj / Sarangi Lineage)",
+      "attribution": "Ustad Fayyaz Khan — National Cultural Audiovisual Archives (ICCR)",
+      "baseBpm": 78,
+      "crossfadeSec": 2.0
+    },
+    "mandolin": {
+      "url": "/audio/instruments/mandolin.mp3?v=5",
+      "title": "Carnatic Classical Mandolin Solo Recital",
+      "attribution": "Mandolin U. Srinivas — Carnatic Classical Archive (Archive.org)",
+      "baseBpm": 90,
+      "crossfadeSec": 1.8
+    },
+    "tabla": {
+      "url": "/audio/instruments/tabla.mp3",
+      "title": "Authentic Acoustic Tabla Solo",
+      "attribution": "Acoustic Tabla Recording (Wikimedia Commons CC BY-SA 3.0)",
+      "baseBpm": 92,
+      "crossfadeSec": 1.5
+    },
+    "mridangam": {
+      "url": "/audio/instruments/mridangam.mp3",
+      "title": "Carnatic Classical Mridangam Solo",
+      "attribution": "Shri V. Gopalkrishnan — National Cultural Audiovisual Archives (CCRT)",
+      "baseBpm": 92,
+      "crossfadeSec": 1.6
+    },
+    "pakhawaj": {
+      "url": "/audio/instruments/pakhawaj.mp3?v=4",
+      "title": "Pure Unaccompanied Hindustani Classical Pakhawaj Solo (Dhrupad)",
+      "attribution": "National Cultural Audiovisual Archives — CCRT Pakhawaj Solo Recital",
+      "baseBpm": 92,
+      "crossfadeSec": 1.5
+    },
+    "dholak": {
+      "url": "/audio/instruments/dholak.mp3?v=5",
+      "title": "Authentic North Indian Dholak Percussion Solo",
+      "attribution": "Babulal — Digital Library of India Percussion Archive (Archive.org)",
+      "baseBpm": 94,
+      "crossfadeSec": 1.5
+    },
+    "khol": {
+      "url": "/audio/instruments/khol.mp3?v=5",
+      "title": "Vaishnava Sankirtan Drum Solo (Sri Khol / Pung Lineage)",
+      "attribution": "Kirti Singh — Digital Library of India Percussion Archive (Archive.org)",
+      "baseBpm": 100,
+      "crossfadeSec": 1.5
+    },
+    "thavil": {
+      "url": "/audio/instruments/thavil.mp3?v=5",
+      "title": "South Indian Temple Thavil Percussion Solo",
+      "attribution": "V. A. Shanmugasundram Pillai — Digital Library of India Archive (Archive.org)",
+      "baseBpm": 96,
+      "crossfadeSec": 1.6
+    },
+    "ghatam": {
+      "url": "/audio/instruments/ghatam.mp3",
+      "title": "Carnatic Classical Ghatam Percussion Solo",
+      "attribution": "Shri T. H. Vinayakram — National Cultural Audiovisual Archives (ICCR)",
+      "baseBpm": 94,
+      "crossfadeSec": 1.6
+    },
+    "kanjira": {
+      "url": "/audio/instruments/kanjira.mp3?v=5",
+      "title": "Carnatic Classical Kanjira Frame-Drum Solo",
+      "attribution": "G. Harishankar — Digital Library of India Percussion Archive (Archive.org)",
+      "baseBpm": 96,
+      "crossfadeSec": 1.5
+    },
+    "morsing": {
+      "url": "/audio/instruments/morsing.mp3?v=5",
+      "title": "Authentic Indian Morsing / Morchang Percussion Solo",
+      "attribution": "Kammu Khan — Digital Library of India Percussion Archive (Archive.org)",
+      "baseBpm": 98,
+      "crossfadeSec": 1.5
+    },
+    "manjira": {
+      "url": "/audio/instruments/manjira.mp3",
+      "title": "Sacred Brass Manjira & Kartal Temple Cymbals",
+      "attribution": "Authentic Acoustic Brass Finger Cymbals (Wikimedia Commons)",
+      "baseBpm": 90,
+      "crossfadeSec": 1.8
+    }
+  }
+}

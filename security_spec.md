@@ -1,0 +1,35 @@
+# Security Specification — OnlyDevotional9 Sanātana Dharma Archive
+
+## 1. Data Invariants
+
+1. **Public Read Integrity (`/bhajans/{bhajanId}`)**: Any visitor may read (`get` / `list`) documents in `/bhajans` ONLY where `resource.data.isPublic == true`. Non-public drafts are restricted strictly to the document's `authorUid` or a verified admin.
+2. **Verified Publisher Identity**: Creating, updating, or deleting a bhajan requires `request.auth != null && request.auth.token.email_verified == true`. On create, `authorUid == request.auth.uid`. On update, `authorUid` and `createdAt` are immutable.
+3. **Featured Privilege Separation**: Only a verified admin (`venkib55@gmail.com` with `email_verified == true` or existence in `/admins/{uid}`) may create a bhajan with `featured: true` or toggle the `featured` field on update.
+4. **Immutable Public Reflections (`/reflections/{reflectionId}`)**: Only verified users may create reflections with `authorUid == request.auth.uid` and `createdAt == request.time`. Reflections cannot be updated (`allow update: if false`), and may only be deleted by the original author or a verified admin.
+5. **Private Per-User Bookmarks (`/users/{userId}/bookmarks/{bookmarkId}`)**: Bookmarks are strictly isolated to `request.auth.uid == userId && ownerUid == request.auth.uid`. No user can read, list, create, or delete another user's bookmarks.
+6. **Zero PII Exposure**: No email addresses, phone numbers, or private user fields are stored in public collections.
+7. **Strict Key & Size Enforcement**: Every document creation enforces exact required/allowed keys (`hasAll` + `hasOnly`), string length bounds, numeric ranges, enum allowlists, regex-hardened IDs (`^[a-zA-Z0-9_\-]+$`), and server timestamp verification (`request.time`).
+8. **Follower Identity Integrity (`/followers/{followerUid}`)**: Only a verified user may create, update, or delete their own follower record (`followerUid == request.auth.uid`). Updates may only change `notificationsEnabled`, `displayName`, and `updatedAt == request.time`, keeping `followedAt` and `followerUid` immutable. No email/PII is stored in follower records.
+9. **Owner-Only Branding Configuration (`/settings/{settingId}`)**: Public visitors may read `/settings/branding` when `isPublic == true`, while creating, updating, or deleting branding settings (including logo customization) is strictly restricted to the verified owner/admin (`isAdmin()`) with strict key and size validation.
+10. **Private Per-User Bhajan Playlists (`/users/{userId}/playlists/{playlistId}`)**: Playlists are strictly private to `request.auth.uid == userId && ownerUid == request.auth.uid`. `bhajanIds` is bounded to at most 100 valid bhajan slug IDs, `ownerUid` and `createdAt` are immutable after creation, and `updatedAt` must equal `request.time`.
+11. **Owner-Only Site Publication & Refresh Control (`/sitePublish/live`)**: Single-document `get` on `/sitePublish/live` is publicly readable when `isPublic == true` (zero PII) so visitors receive live update announcements, maintenance notices, and refresh broadcasts. `list` is forbidden (`allow list: if false`). Creating, updating, or deleting `/sitePublish/live` is strictly restricted to verified admins (`isAdmin()`) with exact key allowlists, enum bounds (`public` | `private`), string length caps, integer range checks on `refreshNonce`, and `updatedAt == request.time`.
+12. **Private Per-User Japa Streak Tracker & Completion History (`/users/{userId}/japaTracker/{trackerId}` & `/users/{userId}/japaHistory/{entryId}`)**: Both collections are strictly isolated to `isVerifiedUser() && request.auth.uid == userId && ownerUid == request.auth.uid`. `trackerId` is constrained to `summary`, `activeDates` is bounded to at most 366 date strings, `source` is strictly enum-validated (`sound-bar` | `ai-studio` | `japa-mala`), `ownerUid` is immutable after creation, `japaHistory` entries are immutable on update (`allow update: if false`), and `createdAt`/`updatedAt` must equal `request.time`.
+
+## 2. The "Dirty Dozen" Adversarial Payloads (Must All Return PERMISSION_DENIED)
+
+1. **Identity Spoofing on Bhajan Create**: Authenticated user `uid_attacker` creates `/bhajans/spoof-1` with `authorUid: "uid_victim"`.
+2. **Shadow Field Injection on Bhajan Create**: Authenticated user creates `/bhajans/shadow-1` with all valid fields plus `"isVerified": true`.
+3. **Unverified Admin Email Spoof**: User with `token.email: "venkib55@gmail.com"` and `token.email_verified: false` attempts to create a featured bhajan or edit another user's bhajan.
+4. **Privilege Escalation (Featured Flag)**: Non-admin verified user creates `/bhajans/esc-1` with `featured: true` or updates their own bhajan to flip `featured` from `false` to `true`.
+5. **Resource Exhaustion / ID Poisoning**: User attempts to write `/bhajans/<200-char-invalid-id$!>` or sends a 25KB `lyricsTransliteration` string exceeding the 12,000-character limit.
+6. **Client Timestamp Forgery**: User creates a bhajan with `createdAt: Timestamp(2020-01-01)` instead of `serverTimestamp()` (`request.time`).
+7. **Immortal Field Tampering**: Author updates their bhajan and attempts to modify `createdAt` or reassign `authorUid`.
+8. **Value Poisoning on Allowed Update Field**: Author updates `readTimeMinutes` to `"ten"` (string) or `9999` (out of range), or sets `deity` to `"UnknownDeity"`.
+9. **Unauthorized Cross-User Bhajan Edit/Delete**: Verified non-admin user `uid_b` attempts to update or delete a bhajan owned by `uid_a`.
+10. **Follower Spoofing / Forgery**: Verified user `uid_b` attempts to follow or unfollow on behalf of `/followers/uid_a` or inject an `email` field.
+11. **Cross-User Bookmark & Playlist Snooping / Enumeration**: Verified user `uid_b` attempts to `get`, `list`, `create`, `update`, or `delete` `/users/uid_a/bookmarks` or `/users/uid_a/playlists`.
+12. **Client-Side Admin Self-Promotion**: Verified user attempts to create `/admins/{theirUid}` with `{ role: "admin" }`.
+13. **Cross-User Playlist Snooping & Array Exhaustion**: Verified user `uid_b` attempts to read/write `/users/uid_a/playlists/morning-chants`, or user `uid_a` attempts to write 101 items into `bhajanIds`, inject a shadow field (`isPublic: true`), or mutate `ownerUid`/`createdAt`.
+14. **Unauthorized Site Publish Takeover**: Verified non-admin user attempts to write `/sitePublish/live` to set `visibility: "private"`, inject a phishing `announcement`, or list `/sitePublish`.
+15. **Site Publish Value & Shadow Field Poisoning**: Even an admin attempt with `visibility: "draft"` (invalid enum), a 500-char `announcement` (exceeding 280), negative `refreshNonce`, client-forged `updatedAt`, or a shadow key `"forceRedirect": "https://evil.test"` must be rejected.
+16. **Cross-User Japa Tracker / History Access & Payload Poisoning**: Verified user `uid_b` attempts to read/write `/users/uid_a/japaTracker/summary` or `/users/uid_a/japaHistory/entry-1`, or `uid_a` attempts to inject 400 items into `activeDates`, set negative `beads`, pass an invalid `source` enum, forge `createdAt`, or mutate an existing history entry.
